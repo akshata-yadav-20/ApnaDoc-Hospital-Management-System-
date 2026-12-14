@@ -1,0 +1,103 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import express from 'express';
+import session from 'express-session';
+import MySQLSessionStore from 'express-mysql-session';
+import helmet from 'helmet';
+import { getConnectionOptions, getDatabaseName } from './db/config.js';
+import { createPageRouter } from './routes/pages.js';
+import authRouter from './routes/auth.js';
+import appointmentsRouter from './routes/appointments.js';
+import bedBookingsRouter from './routes/bed-bookings.js';
+import chatRouter from './routes/chat.js';
+import adminRouter from './routes/admin.js';
+import { sameOrigin } from './middleware/same-origin.js';
+import { errorHandler, notFound } from './middleware/error-handler.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
+const isProduction = process.env.NODE_ENV === 'production';
+
+if (!process.env.SESSION_SECRET) {
+  console.error('SESSION_SECRET is required. Copy .env.example to .env and set a value.');
+  process.exit(1);
+}
+
+const app = express();
+app.disable('x-powered-by');
+
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        baseUri: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        fontSrc: ["'self'"],
+        imgSrc: ["'self'", 'data:'],
+        connectSrc: ["'self'"],
+        objectSrc: ["'none'"],
+        frameAncestors: ["'self'"],
+        formAction: ["'self'"],
+        upgradeInsecureRequests: isProduction ? [] : null,
+      },
+    },
+    crossOriginEmbedderPolicy: false,
+  })
+);
+
+app.use(express.json({ limit: '100kb' }));
+app.use(express.urlencoded({ extended: false, limit: '100kb' }));
+
+const staticOptions = {
+  etag: true,
+  lastModified: true,
+  maxAge: isProduction ? '1d' : 0,
+};
+app.use('/css', express.static(path.join(ROOT_DIR, 'public/css'), staticOptions));
+app.use('/js', express.static(path.join(ROOT_DIR, 'public/js'), staticOptions));
+app.use('/fonts', express.static(path.join(ROOT_DIR, 'public/fonts'), staticOptions));
+app.use('/icons', express.static(path.join(ROOT_DIR, 'public/icons'), staticOptions));
+
+const connectionOptions = getConnectionOptions({ withDatabase: false });
+const sessionStore = new (MySQLSessionStore(session))({
+  ...connectionOptions,
+  database: getDatabaseName(),
+  createDatabaseTable: true,
+  clearExpired: true,
+  checkExpirationInterval: 15 * 60 * 1000,
+  expiration: 7 * 24 * 60 * 60 * 1000,
+});
+
+app.use(
+  session({
+    name: 'apnadoc.sid',
+    secret: process.env.SESSION_SECRET,
+    store: sessionStore,
+    resave: false,
+    saveUninitialized: false,
+    rolling: true,
+    cookie: {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: isProduction,
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    },
+  })
+);
+
+app.use('/api', sameOrigin);
+
+app.use('/api/auth', authRouter);
+app.use('/api/appointments', appointmentsRouter);
+app.use('/api/bed-bookings', bedBookingsRouter);
+app.use('/api/chat', chatRouter);
+app.use('/api/admin', adminRouter);
+
+app.use(createPageRouter());
+
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;

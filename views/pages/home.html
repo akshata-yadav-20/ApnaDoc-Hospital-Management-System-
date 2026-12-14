@@ -1,0 +1,335 @@
+<div class="home">
+  <section class="hero">
+    <div class="hero__pattern" aria-hidden="true">
+      <span class="hero__dot hero__dot--blue-lg"></span>
+      <span class="hero__dot hero__dot--teal-md"></span>
+      <span class="hero__dot hero__dot--blue-sm"></span>
+      <span class="hero__dot hero__dot--teal-xs"></span>
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__intro">
+        <h1 class="hero__title">
+          <span data-i18n="welcome">Welcome to ApnaDoc</span>
+          <span class="hero__title-emphasis">Advanced Healthcare Management</span>
+        </h1>
+        <p class="hero__lede">
+          <span data-i18n="tagline">Your Health, Our Priority</span> - Experience seamless healthcare with our AI-powered platform, 
+          featuring smart appointment booking, bed reservations, and 24/7 health assistance.
+        </p>
+
+        <div class="hero__benefits">
+          <div class="benefit benefit--blue">
+            <div class="benefit__icon">
+              <span data-icon="Clock" data-size="6"></span>
+            </div>
+            <h3 class="benefit__title">55% Faster</h3>
+            <p class="benefit__text">Reduced waiting times with smart scheduling</p>
+          </div>
+
+          <div class="benefit benefit--teal">
+            <div class="benefit__icon">
+              <span data-icon="Bot" data-size="6"></span>
+            </div>
+            <h3 class="benefit__title">AI-Powered</h3>
+            <p class="benefit__text">24/7 health assistant for instant guidance</p>
+          </div>
+
+          <div class="benefit benefit--green">
+            <div class="benefit__icon">
+              <span data-icon="Award" data-size="6"></span>
+            </div>
+            <h3 class="benefit__title">99.9% Uptime</h3>
+            <p class="benefit__text">Reliable healthcare services when you need them</p>
+          </div>
+        </div>
+
+        <div class="hero__actions">
+          {{#if user}}
+          <a href="/dashboard" class="btn btn--default btn--lg hero__cta">
+            Go to Dashboard
+          </a>
+          {{else}}
+          <a href="/auth" class="btn btn--default btn--lg hero__cta">
+            Login / Register
+          </a>
+          <a href="/auth" class="btn btn--outline btn--lg hero__cta hero__cta--outline">
+            Demo Login
+          </a>
+          {{/if}}
+        </div>
+      </div>
+
+      <div class="quick-access">
+        <a href="{{#if user}}/appointments/book{{else}}/auth{{/if}}" class="quick-card quick-card--blue">
+          <div class="quick-card__icon">
+            <span data-icon="Calendar" data-size="6"></span>
+          </div>
+          <h3 class="quick-card__title" data-i18n="bookAppointment">Book Appointment</h3>
+          <p class="quick-card__text">Schedule with top specialists</p>
+        </a>
+
+        <a href="{{#if user}}/beds/book{{else}}/auth{{/if}}" class="quick-card quick-card--green">
+          <div class="quick-card__icon">
+            <span data-icon="Bed" data-size="6"></span>
+          </div>
+          <h3 class="quick-card__title" data-i18n="bookBed">Book Bed</h3>
+          <p class="quick-card__text">Reserve hospital beds instantly</p>
+        </a>
+
+        <a href="{{#if user}}/ai-assistant{{else}}/auth{{/if}}" class="quick-card quick-card--purple">
+          <div class="quick-card__icon">
+            <span data-icon="Bot" data-size="6"></span>
+          </div>
+          <h3 class="quick-card__title" data-i18n="aiAssistant">AI Health Assistant</h3>
+          <p class="quick-card__text">Get instant health guidance</p>
+        </a>
+
+        <a href="/emergency" class="quick-card quick-card--red">
+          <div class="quick-card__icon">
+            <span data-icon="MapPin" data-size="6"></span>
+          </div>
+          <h3 class="quick-card__title" data-i18n="emergency">Emergency Services</h3>
+          <p class="quick-card__text">Find nearest emergency care</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="services__inner">
+      <div class="services__intro">
+        <h2 class="services__title">Comprehensive Healthcare Solutions</h2>
+        <p class="services__lede">
+          Experience the future of healthcare management with our integrated platform 
+          designed to make medical care more accessible, efficient, and personalized.
+        </p>
+      </div>
+
+      <div class="services__grid">
+        <article class="card service-card service-card--blue">
+          <div class="card__header">
+            <div class="service-card__icon">
+              <span data-icon="Calendar" data-size="6"></span>
+            </div>
+            <h3 class="service-card__title">Smart Appointment Booking</h3>
+            <p class="service-card__text">
+              Book appointments with specialists using our intelligent scheduling system that minimizes wait times.
+            </p>
+          </div>
+          <div class="card__content">
+            <ul class="service-card__list">
+              <li><span data-icon="CheckCircle" data-size="4"></span> Real-time availability</li>
+              <li><span data-icon="CheckCircle" data-size="4"></span> Automated reminders</li>
+              <li><span data-icon="CheckCircle" data-size="4"></span> Easy rescheduling</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card service-card service-card--green">
+          <div class="card__header">
+            <div class="service-card__icon">
+              <span data-icon="Bed" data-size="6"></span>
+            </div>
+            <h3 class="service-card__title">Hospital Bed Management</h3>
+            <p class="service-card__text">
+              Reserve hospital beds across different wards with real-time availability and instant confirmation.
+            </p>
+          </div>
+          <div class="card__content">
+            <ul class="service-card__list">
+              <li><span data-icon="CheckCircle" data-size="4"></span> Live bed status</li>
+              <li><span data-icon="CheckCircle" data-size="4"></span> Multiple ward options</li>
+              <li><span data-icon="CheckCircle" data-size="4"></span> Priority booking</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card service-card service-card--purple">
+          <div class="card__header">
+            <div class="service-card__icon">
+              <span data-icon="Bot" data-size="6"></span>
+            </div>
+            <h3 class="service-card__title">AI Health Assistant</h3>
+            <p class="service-card__text">
+              24/7 AI-powered health guidance providing basic remedies and medical advice for common symptoms.
+            </p>
+          </div>
+          <div class="card__content">
+            <ul class="service-card__list">
+              <li><span data-icon="CheckCircle" data-size="4"></span> Instant responses</li>
+              <li><span data-icon="CheckCircle" data-size="4"></span> Symptom analysis</li>
+              <li><span data-icon="CheckCircle" data-size="4"></span> Home remedies</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card service-card service-card--red">
+          <div class="card__header">
+            <div class="service-card__icon">
+              <span data-icon="MapPin" data-size="6"></span>
+            </div>
+            <h3 class="service-card__title">Emergency Services</h3>
+            <p class="service-card__text">
+              GPS-enabled emergency service locator with navigation to nearest medical facilities.
+            </p>
+          </div>
+          <div class="card__content">
+            <ul class="service-card__list">
+              <li><span data-icon="CheckCircle" data-size="4"></span> GPS navigation</li>
+              <li><span data-icon="CheckCircle" data-size="4"></span> Emergency contacts</li>
+              <li><span data-icon="CheckCircle" data-size="4"></span> Real-time directions</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card service-card service-card--teal">
+          <div class="card__header">
+            <div class="service-card__icon">
+              <span data-icon="Globe" data-size="6"></span>
+            </div>
+            <h3 class="service-card__title">Multilingual Support</h3>
+            <p class="service-card__text">
+              Access our platform in multiple languages including English, Spanish, and French.
+            </p>
+          </div>
+          <div class="card__content">
+            <ul class="service-card__list">
+              <li><span data-icon="CheckCircle" data-size="4"></span> 3 languages</li>
+              <li><span data-icon="CheckCircle" data-size="4"></span> Cultural adaptation</li>
+              <li><span data-icon="CheckCircle" data-size="4"></span> Local preferences</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card service-card service-card--orange">
+          <div class="card__header">
+            <div class="service-card__icon">
+              <span data-icon="Smartphone" data-size="6"></span>
+            </div>
+            <h3 class="service-card__title">Mobile-First Design</h3>
+            <p class="service-card__text">
+              Fully responsive design optimized for mobile devices with offline capabilities.
+            </p>
+          </div>
+          <div class="card__content">
+            <ul class="service-card__list">
+              <li><span data-icon="CheckCircle" data-size="4"></span> Mobile optimized</li>
+              <li><span data-icon="CheckCircle" data-size="4"></span> Offline access</li>
+              <li><span data-icon="CheckCircle" data-size="4"></span> Push notifications</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="stats">
+        <div class="stats__intro">
+          <h3 class="stats__title">Trusted by Healthcare Professionals</h3>
+          <p class="stats__lede">
+            Our platform is designed with input from medical professionals to ensure 
+            the highest standards of care and efficiency.
+          </p>
+        </div>
+
+        <div class="stats__grid">
+          <div class="stat">
+            <div class="stat__icon stat__icon--blue">
+              <span data-icon="Users" data-size="8"></span>
+            </div>
+            <div class="stat__value">10,000+</div>
+            <div class="stat__label">Active Patients</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat__icon stat__icon--green">
+              <span data-icon="Calendar" data-size="8"></span>
+            </div>
+            <div class="stat__value">50,000+</div>
+            <div class="stat__label">Appointments Booked</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat__icon stat__icon--purple">
+              <span data-icon="Bot" data-size="8"></span>
+            </div>
+            <div class="stat__value">25,000+</div>
+            <div class="stat__label">AI Consultations</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat__icon stat__icon--red">
+              <span data-icon="Zap" data-size="8"></span>
+            </div>
+            <div class="stat__value">99.9%</div>
+            <div class="stat__label">System Uptime</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="cta__pattern" aria-hidden="true">
+      <span class="cta__circle cta__circle--top"></span>
+      <span class="cta__circle cta__circle--bottom"></span>
+      <span class="cta__circle cta__circle--center"></span>
+    </div>
+
+    <div class="cta__inner">
+      <div class="cta__intro">
+        <div class="cta__heart-wrap">
+          <div class="cta__heart">
+            <span data-icon="Heart" data-size="12"></span>
+          </div>
+        </div>
+
+        <h2 class="cta__title">Ready to Transform Your Healthcare Experience?</h2>
+        <p class="cta__lede">
+          Join thousands of patients who have already discovered the convenience 
+          of modern healthcare management with ApnaDoc.
+        </p>
+      </div>
+
+      <div class="cta__features">
+        <div class="cta__feature">
+          <span data-icon="Shield" data-size="8"></span>
+          <h3 class="cta__feature-title">Secure &amp; Private</h3>
+          <p class="cta__feature-text">Your health data is protected with enterprise-grade security</p>
+        </div>
+
+        <div class="cta__feature">
+          <span data-icon="Clock" data-size="8"></span>
+          <h3 class="cta__feature-title">Save Time</h3>
+          <p class="cta__feature-text">Reduce waiting times by up to 55% with smart scheduling</p>
+        </div>
+
+        <div class="cta__feature">
+          <span data-icon="Users" data-size="8"></span>
+          <h3 class="cta__feature-title">Expert Care</h3>
+          <p class="cta__feature-text">Connect with top healthcare professionals instantly</p>
+        </div>
+      </div>
+
+      <div class="cta__actions">
+        {{#if user}}
+        <a href="/dashboard" class="btn btn--lg cta__button cta__button--primary">
+          Go to Dashboard
+          <span data-icon="ArrowRight" data-size="5" data-icon-class="ml-2"></span>
+        </a>
+        {{else}}
+        <a href="/auth" class="btn btn--lg cta__button cta__button--primary">
+          Login / Register
+          <span data-icon="ArrowRight" data-size="5" data-icon-class="ml-2"></span>
+        </a>
+        <a href="/auth" class="btn btn--outline btn--lg cta__button cta__button--outline">
+          Demo Access
+        </a>
+        {{/if}}
+      </div>
+
+      <div class="cta__note">
+        No credit card required • Free forever • Setup in 2 minutes
+      </div>
+    </div>
+  </section>
+</div>

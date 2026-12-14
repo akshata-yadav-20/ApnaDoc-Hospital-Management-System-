@@ -1,0 +1,165 @@
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav__inner">
+    <div class="site-nav__bar">
+      <a href="/" class="site-nav__brand">
+        <span data-icon="Heart" data-size="8" class="site-nav__brand-icon"></span>
+        <span class="site-nav__brand-name">ApnaDoc</span>
+      </a>
+
+      <div class="site-nav__desktop">
+        <div class="menu site-nav__menu" data-dropdown>
+          <button
+            type="button"
+            class="btn btn--outline btn--sm site-nav__control"
+            data-dropdown-trigger
+            aria-haspopup="menu"
+            aria-expanded="false"
+          >
+            <span data-icon="Globe" data-size="4"></span>
+            <span data-language-flag>🇺🇸</span>
+            <span data-language-name>English</span>
+          </button>
+          <div
+            class="menu__panel"
+            data-dropdown-panel
+            role="menu"
+            aria-label="Language"
+            hidden
+          >
+            <button
+              type="button"
+              class="menu__item"
+              role="menuitemradio"
+              aria-checked="true"
+              data-language-option="en"
+            >
+              <span>🇺🇸</span>
+              <span>English</span>
+            </button>
+            <button
+              type="button"
+              class="menu__item"
+              role="menuitemradio"
+              aria-checked="false"
+              data-language-option="hi"
+            >
+              <span>🇮🇳</span>
+              <span>हिंदी</span>
+            </button>
+          </div>
+        </div>
+
+        {{#if user}}
+        <div class="menu menu--end site-nav__menu" data-dropdown>
+          <button
+            type="button"
+            class="btn btn--outline site-nav__control"
+            data-dropdown-trigger
+            aria-haspopup="menu"
+            aria-expanded="false"
+          >
+            <span data-icon="{{ROLE_ICON}}" data-size="4"></span>
+            <span>{{USER_NAME}}</span>
+          </button>
+          <div
+            class="menu__panel menu__panel--end"
+            data-dropdown-panel
+            role="menu"
+            hidden
+          >
+            <a href="/dashboard" class="menu__item" role="menuitem">
+              <span data-icon="LayoutDashboard" data-size="4"></span>
+              <span data-i18n="dashboard">Dashboard</span>
+            </a>
+            <button
+              type="button"
+              class="menu__item"
+              role="menuitem"
+              data-logout
+            >
+              <span data-icon="LogOut" data-size="4"></span>
+              <span data-i18n="logout">Logout</span>
+            </button>
+          </div>
+        </div>
+        {{/if}}
+
+        {{#if guest}}
+        <div class="site-nav__guest">
+          <a href="/auth" class="btn btn--outline" data-i18n="login">Login</a>
+          <a href="/auth" class="btn btn--default" data-i18n="register">Register</a>
+        </div>
+        {{/if}}
+      </div>
+
+      <div class="site-nav__mobile-toggle-wrap">
+        <button
+          type="button"
+          class="btn btn--ghost btn--sm site-nav__hamburger"
+          data-mobile-toggle
+          aria-expanded="false"
+          aria-controls="site-nav-mobile"
+          aria-label="Toggle navigation"
+        >
+          <span data-icon="Menu" data-size="6" data-mobile-icon-open></span>
+          <span data-icon="X" data-size="6" data-mobile-icon-close hidden></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="site-nav__mobile" id="site-nav-mobile" data-mobile-panel hidden>
+      <div class="site-nav__mobile-inner">
+        <div class="site-nav__mobile-section site-nav__mobile-language">
+          <p class="site-nav__mobile-label">Language</p>
+          <div class="site-nav__language-grid">
+            <button
+              type="button"
+              class="btn btn--default btn--sm site-nav__language-button"
+              data-language-button
+              data-language-option="en"
+              aria-pressed="true"
+            >
+              <span>🇺🇸</span>
+              <span>English</span>
+            </button>
+            <button
+              type="button"
+              class="btn btn--outline btn--sm site-nav__language-button"
+              data-language-button
+              data-language-option="hi"
+              aria-pressed="false"
+            >
+              <span>🇮🇳</span>
+              <span>हिंदी</span>
+            </button>
+          </div>
+        </div>
+
+        {{#if user}}
+        <div class="site-nav__mobile-section site-nav__mobile-account">
+          <p class="site-nav__mobile-label">Welcome, {{USER_NAME}}</p>
+          <a href="/dashboard" class="btn btn--outline site-nav__mobile-action">
+            <span data-icon="LayoutDashboard" data-size="4"></span>
+            <span data-i18n="dashboard">Dashboard</span>
+          </a>
+          <button
+            type="button"
+            class="btn btn--outline site-nav__mobile-action"
+            data-logout
+          >
+            <span data-icon="LogOut" data-size="4"></span>
+            <span data-i18n="logout">Logout</span>
+          </button>
+        </div>
+        {{/if}}
+
+        {{#if guest}}
+        <div class="site-nav__mobile-section site-nav__mobile-account">
+          <a href="/auth" class="btn btn--outline site-nav__mobile-action" data-i18n="login">Login</a>
+          <a href="/auth" class="btn btn--default site-nav__mobile-action" data-i18n="register">Register</a>
+        </div>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</nav>
