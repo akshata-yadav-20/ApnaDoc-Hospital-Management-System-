@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+*.log
+tests/screenshots/
+tests/artifacts/
+test-results/
+playwright-report/
+coverage/
+.mysql/
+.DS_Store
+Thumbs.db
