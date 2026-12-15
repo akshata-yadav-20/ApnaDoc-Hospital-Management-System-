@@ -26,6 +26,11 @@ if (!process.env.SESSION_SECRET) {
 const app = express();
 app.disable('x-powered-by');
 
+if (process.env.VERCEL || process.env.VERCEL_ENV || process.env.VERCEL_DEV_PUBLIC_DIR || process.env.TRUST_PROXY === '1') {
+  // Vercel terminates TLS at its proxy; trust it so secure session cookies are set.
+  app.set('trust proxy', 1);
+}
+
 app.use(
   helmet({
     contentSecurityPolicy: {

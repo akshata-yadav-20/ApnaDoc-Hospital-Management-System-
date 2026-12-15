@@ -10,8 +10,11 @@ test-results/
 playwright-report/
 coverage/
 .mysql/
+.vercel/
 apnadoc.zip
 .DS_Store
 Thumbs.db
 
 cookies.txt
+.vercel
+.env*

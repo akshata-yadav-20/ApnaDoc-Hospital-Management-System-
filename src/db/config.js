@@ -19,6 +19,17 @@ export function getConnectionOptions({ withDatabase = true } = {}) {
     charset: 'utf8mb4',
   };
 
+  const sslFlag = String(process.env.DB_SSL || '').trim().toLowerCase();
+  if (sslFlag && !['false', '0', 'off', 'no'].includes(sslFlag)) {
+    options.ssl = { minVersion: 'TLSv1.2' };
+    if (process.env.DB_SSL_CA) {
+      options.ssl.ca = process.env.DB_SSL_CA.replace(/\\n/g, '\n');
+    }
+    if (String(process.env.DB_SSL_REJECT_UNAUTHORIZED || '').toLowerCase() === 'false') {
+      options.ssl.rejectUnauthorized = false;
+    }
+  }
+
   if (withDatabase) {
     options.database = getDatabaseName();
     options.dateStrings = true;

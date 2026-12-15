@@ -14,7 +14,7 @@
 [![Tests](https://img.shields.io/badge/tests-32%20unit%2FAPI%20%2B%207%20E2E-brightgreen)](#-testing)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-[Features](#-features) · [Tech Stack](#-tech-stack) · [Architecture](#-architecture) · [Getting Started](#-getting-started) · [API](#-api-reference) · [Testing](#-testing)
+[Features](#-features) · [Tech Stack](#-tech-stack) · [Architecture](#-architecture) · [Getting Started](#-getting-started) · [API](#-api-reference) · [Testing](#-testing) · [Deploying to Vercel](#️-deploying-to-vercel)
 
 </div>
 
@@ -112,6 +112,8 @@ flowchart LR
 
 ```text
 ApnaDoc-Hospital-Management-System/
+├── api/
+│   └── index.js                    # Vercel serverless entry point for the Express app
 ├── public/
 │   ├── css/
 │   │   ├── reset.css, tokens.css, base.css, components.css
@@ -146,6 +148,7 @@ ApnaDoc-Hospital-Management-System/
 ├── LICENSE                         # MIT
 ├── package.json
 ├── playwright.config.js
+├── vercel.json                     # Vercel functions + rewrites configuration
 └── README.md
 ```
 
@@ -233,6 +236,9 @@ After seeding:
 | `DB_USER` | Yes | — | MySQL user |
 | `DB_PASSWORD` | No | empty | MySQL password |
 | `DB_NAME` | Yes | — | Database name (e.g. `apnadoc`) |
+| `DB_SSL` | No | `false` | Set `true` when the MySQL provider requires TLS (TiDB Cloud, Aiven, PlanetScale, etc.) |
+| `DB_SSL_CA` | No | empty | Optional PEM CA certificate for TLS; literal `\n` sequences are converted to newlines |
+| `DB_SSL_REJECT_UNAUTHORIZED` | No | `true` | Set `false` only for providers using self-signed certificates |
 | `SESSION_SECRET` | Yes | — | Session cookie signing secret; the server refuses to start without it |
 | `ADMIN_PASSCODE` | Yes | — | Admin passcode hashed during seeding |
 | `OPENAI_API_KEY` | No | empty | Enables live AI replies; empty uses demo fallback replies |
@@ -379,12 +385,34 @@ This runs `scripts/package.ps1` (Windows PowerShell) and writes `apnadoc.zip` in
 
 ---
 
+## ☁️ Deploying to Vercel
+
+The repository includes a Vercel serverless entry point (`api/index.js`) and `vercel.json`, so the Express app runs on Vercel Functions with `views/` and `public/` bundled.
+
+1. Create a hosted MySQL-compatible database (for example TiDB Cloud Starter or Aiven for MySQL) and note its host, port, user, password, and database name. If the provider requires TLS, set `DB_SSL=true`.
+2. Push the repository to GitHub and import it in Vercel, or link it with the CLI:
+   ```bash
+   vercel link
+   ```
+3. Add the environment variables from the table above (`DB_*`, `SESSION_SECRET`, `ADMIN_PASSCODE`, and optionally `OPENAI_API_KEY` / Twilio values) for Production, Preview, and Development.
+4. Seed the hosted database once from your machine using the same values:
+   ```bash
+   # Set the DB_* variables in your shell or a temporary .env, then:
+   npm run db:reset
+   ```
+5. Deploy:
+   ```bash
+   vercel --prod
+   ```
+
+The app automatically trusts Vercel's proxy when it detects the Vercel runtime, so secure session cookies and rate-limit client IPs work correctly.
+
 ## 🚢 Deployment Notes
 
 - Set `NODE_ENV=production` and a long random `SESSION_SECRET`.
 - Use a strong `ADMIN_PASSCODE` and change the seeded demo patient password before going live.
 - Run behind HTTPS (secure cookies require it in production) and point `DB_*` at your managed MySQL instance.
-- The app does not currently send `trust proxy` headers; add `app.set('trust proxy', 1)` in `src/app.js` if you terminate TLS at a reverse proxy.
+- If you deploy behind a different reverse proxy, set `app.set('trust proxy', 1)` in `src/app.js` or run with `TRUST_PROXY=1`.
 - Do not commit `.env` — it is ignored by git.
 
 ---
