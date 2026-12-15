@@ -14,6 +14,7 @@
     "db:setup": "node src/db/setup.js",
     "db:seed": "node src/db/seed.js",
     "db:reset": "node src/db/reset.js",
+    "package:zip": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1",
     "test": "npm run db:reset && node --test --test-concurrency=1 tests/unit/validation.test.js tests/unit/chat.test.js tests/api/auth.test.js tests/api/bookings.test.js tests/api/admin.test.js",
     "test:e2e": "npm run db:reset && playwright test"
   },
