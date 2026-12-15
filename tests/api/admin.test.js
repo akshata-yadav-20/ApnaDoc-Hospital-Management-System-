@@ -5,6 +5,7 @@ import {
   app,
   bedPayload,
   cleanupTestData,
+  futureDate,
   loginAdmin,
   pool,
   registerTestUser,
@@ -123,6 +124,38 @@ test('bed statuses follow the bed lifecycle and assign a ward bed number', async
     .send({ status: 'discharged' });
   assert.equal(discharged.status, 200);
   assert.equal(discharged.body.booking.status, 'discharged');
+});
+
+test('confirming a booking without a bed number assigns a ward number', async () => {
+  const { admin } = await setup();
+
+  const [inserted] = await pool.query(
+    `INSERT INTO bed_bookings (
+       patient_id, patient_name, patient_email, patient_phone, bed_type, ward,
+       bed_number, admission_date, discharge_date, reason, emergency_contact,
+       medical_history, status
+     ) VALUES (NULL, ?, ?, ?, 'icu', 'ICU', NULL, ?, NULL, ?, ?, ?, 'pending')`,
+    [
+      'Unassigned Bed Patient',
+      'test-bed-null@example.com',
+      '9876543210',
+      futureDate(12),
+      'Needs observation after a procedure',
+      '9876543211',
+      'No known allergies',
+    ]
+  );
+
+  try {
+    const response = await admin
+      .patch(`/api/admin/bed-bookings/${inserted.insertId}/status`)
+      .send({ status: 'confirmed' });
+    assert.equal(response.status, 200);
+    assert.equal(response.body.booking.status, 'confirmed');
+    assert.match(response.body.booking.bedNumber, /^ICU-\d{2,3}$/);
+  } finally {
+    await pool.query('DELETE FROM bed_bookings WHERE id = ?', [inserted.insertId]);
+  }
 });
 
 test('admin endpoints reject invalid ids and invalid status payloads', async () => {

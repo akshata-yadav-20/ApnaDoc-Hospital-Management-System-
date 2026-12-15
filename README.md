@@ -229,7 +229,7 @@ Reset and run the unit/API suite:
 npm test
 ```
 
-This runs 30 tests covering schema validation, date rules, status transitions, bed-number generation, phone normalization, authentication, role guards, patient isolation, booking persistence, SMS-safe behavior, admin transitions, and Hindi/HTML round-trips through MySQL.
+This runs 31 tests covering schema validation, date rules, status transitions, bed-number generation and assignment, phone normalization, authentication, role guards, patient isolation, booking persistence, SMS-safe behavior, admin transitions, and Hindi/HTML round-trips through MySQL.
 
 Install Playwright's Chromium once if needed:
 
