@@ -1,5 +1,6 @@
 import { createEl, clear, setHidden } from './dom.js';
 import { icon } from './icons.js';
+import { t } from './i18n.js';
 
 let selectCounter = 0;
 const OPEN_EVENT = 'apnadoc:selectopen';
@@ -13,18 +14,20 @@ export function createSelect(element, config = {}) {
   }
 
   const {
-    placeholder = 'Select an option',
+    placeholder: initialPlaceholder = 'Select an option',
     onChange = () => {},
     ariaLabel = '',
     disabled = false,
   } = config;
+
+  let placeholder = initialPlaceholder;
 
   if (!list.id) {
     selectCounter += 1;
     list.id = `select-listbox-${selectCounter}`;
   }
   trigger.setAttribute('aria-controls', list.id);
-  if (ariaLabel) trigger.setAttribute('aria-label', ariaLabel);
+  if (ariaLabel) trigger.setAttribute('aria-label', t(ariaLabel));
 
   let options = config.options ? [...config.options] : [];
   let value = config.value ?? '';
@@ -37,6 +40,11 @@ export function createSelect(element, config = {}) {
   const enabledOptions = () => options.filter((option) => !option.disabled);
 
   const selectedOption = () => options.find((option) => option.value === value);
+
+  const localizePrice = (price) =>
+    price === undefined || price === null
+      ? ''
+      : String(price).replace(/per day/g, t('per day'));
 
   const renderOptions = () => {
     clear(list);
@@ -68,12 +76,15 @@ export function createSelect(element, config = {}) {
       text.append(
         createEl('span', {
           className: option.description ? 'select-option__label' : '',
-          text: option.label,
+          text: t(option.label),
         })
       );
       if (option.description) {
         text.append(
-          createEl('span', { className: 'select-option__meta', text: option.description })
+          createEl('span', {
+            className: 'select-option__meta',
+            text: t(option.description),
+          })
         );
       }
       content.append(text);
@@ -81,7 +92,10 @@ export function createSelect(element, config = {}) {
       item.append(check, content);
       if (option.price !== undefined && option.price !== null) {
         item.append(
-          createEl('span', { className: 'select-option__price', text: option.price })
+          createEl('span', {
+            className: 'select-option__price',
+            text: localizePrice(option.price),
+          })
         );
       }
 
@@ -96,7 +110,7 @@ export function createSelect(element, config = {}) {
     valueEl.classList.toggle('is-placeholder', !option);
     valueEl.classList.toggle('select__value--selected', Boolean(option));
     if (!option) {
-      valueEl.textContent = placeholder;
+      valueEl.textContent = t(placeholder);
     } else {
       const content = createEl('span', { className: 'select-trigger__content' });
       if (option.icon) {
@@ -113,18 +127,24 @@ export function createSelect(element, config = {}) {
           className: `select-trigger__label${
             option.description ? ' select-trigger__label--strong' : ''
           }`,
-          text: option.label,
+          text: t(option.label),
         })
       );
       if (option.description) {
         text.append(
-          createEl('span', { className: 'select-trigger__meta', text: option.description })
+          createEl('span', {
+            className: 'select-trigger__meta',
+            text: t(option.description),
+          })
         );
       }
       content.append(text);
       if (option.price !== undefined && option.price !== null) {
         content.append(
-          createEl('span', { className: 'select-trigger__price', text: option.price })
+          createEl('span', {
+            className: 'select-trigger__price',
+            text: localizePrice(option.price),
+          })
         );
       }
       valueEl.replaceChildren(content);
@@ -301,10 +321,23 @@ export function createSelect(element, config = {}) {
   renderOptions();
   updateTrigger();
 
+  const refresh = () => {
+    if (ariaLabel) trigger.setAttribute('aria-label', t(ariaLabel));
+    renderOptions();
+    updateTrigger();
+  };
+
+  window.addEventListener('apnadoc:languagechange', refresh);
+
   return {
     getValue: () => value,
     setValue: (nextValue, optionsArg = {}) => select(nextValue, optionsArg),
     clear: (optionsArg = {}) => select('', optionsArg),
+    setPlaceholder(nextPlaceholder) {
+      placeholder = nextPlaceholder;
+      updateTrigger();
+    },
+    refresh,
     setOptions(nextOptions, { keepValue = true } = {}) {
       options = [...nextOptions];
       if (keepValue && !options.some((option) => option.value === value)) {

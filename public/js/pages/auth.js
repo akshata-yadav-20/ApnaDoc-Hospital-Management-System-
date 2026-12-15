@@ -1,4 +1,4 @@
-import { initI18n } from '../shared/i18n.js';
+import { initI18n, t } from '../shared/i18n.js';
 import { hydrateIcons } from '../shared/icons.js';
 import { onReady } from '../shared/dom.js';
 import { apiFetch } from '../shared/api.js';
@@ -80,7 +80,7 @@ function setLoading(form, loading) {
 
   button.disabled = loading;
   spinner.hidden = !loading;
-  label.textContent = loading ? LABELS[mode].busy : LABELS[mode].idle;
+  label.textContent = loading ? t(LABELS[mode].busy) : t(LABELS[mode].idle);
 }
 
 async function handleSubmit(event) {
@@ -133,7 +133,7 @@ async function handleSubmit(event) {
     if (error.fieldErrors) {
       showErrors(form, error.fieldErrors);
     }
-    showFormError(form, error.message || 'Something went wrong. Please try again.');
+    showFormError(form, error.message || t('Something went wrong. Please try again.'));
   }
 }
 

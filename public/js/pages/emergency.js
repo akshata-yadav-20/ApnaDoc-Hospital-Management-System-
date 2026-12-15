@@ -1,4 +1,4 @@
-import { initI18n } from '../shared/i18n.js';
+import { initI18n, t } from '../shared/i18n.js';
 import { hydrateIcons } from '../shared/icons.js';
 import { $, $$, onReady, setHidden } from '../shared/dom.js';
 import { EMERGENCY_SERVICES } from '../shared/catalog.js';
@@ -17,18 +17,28 @@ function calculateDistance(lat1, lng1, lat2, lng2) {
   return R * c;
 }
 
+let lastLocation = null;
+let lastLocationError = '';
+
 function showLocationError(message) {
   const card = $('[data-location-error]');
   const text = $('[data-location-error-text]');
   if (!card || !text) return;
-  text.textContent = message;
+  lastLocationError = message;
+  text.textContent = t(message);
   setHidden(card, false);
+}
+
+function hideLocationError() {
+  const card = $('[data-location-error]');
+  if (card) setHidden(card, true);
 }
 
 function applyDistances(userLocation) {
   const list = $('[data-emergency-list]');
   if (!list) return;
 
+  lastLocation = userLocation;
   const cards = $$('[data-service]', list);
   const entries = cards.map((card) => {
     const service = EMERGENCY_SERVICES.find(
@@ -51,11 +61,13 @@ function applyDistances(userLocation) {
     const timeText = $('[data-drive-time]', card);
 
     if (badge) {
-      badge.textContent = `${distance.toFixed(1)} km away`;
+      badge.textContent = `${distance.toFixed(1)} ${t('km away')}`;
       badge.hidden = false;
     }
     if (time && timeText) {
-      timeText.textContent = `Estimated drive time: ${Math.ceil(distance * 2)} minutes`;
+      timeText.textContent = `${t('Estimated drive time:')} ${Math.ceil(
+        distance * 2
+      )} ${t('minutes')}`;
       time.hidden = false;
     }
   });
@@ -91,6 +103,11 @@ onReady(() => {
     });
   });
 
+  window.addEventListener('apnadoc:languagechange', () => {
+    if (lastLocation) applyDistances(lastLocation);
+    if (lastLocationError) showLocationError(lastLocationError);
+  });
+
   if (!('geolocation' in navigator)) {
     showLocationError('Geolocation is not supported by this browser.');
     return;
@@ -98,6 +115,7 @@ onReady(() => {
 
   navigator.geolocation.getCurrentPosition(
     (position) => {
+      hideLocationError();
       applyDistances({
         lat: position.coords.latitude,
         lng: position.coords.longitude,

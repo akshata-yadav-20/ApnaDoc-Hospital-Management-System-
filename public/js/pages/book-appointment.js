@@ -1,10 +1,10 @@
 import { DEPARTMENTS } from '../shared/catalog.js';
-import { initI18n } from '../shared/i18n.js';
+import { getLanguage, initI18n, t } from '../shared/i18n.js';
 import { hydrateIcons } from '../shared/icons.js';
 import { $, onReady, setHidden } from '../shared/dom.js';
 import { apiFetch } from '../shared/api.js';
 import { validateAppointment, minChars } from '../shared/validation.js';
-import { MESSAGES } from '../shared/messages.js';
+import { getMessages } from '../shared/messages.js';
 import { createSelect } from '../shared/select.js';
 import { createDatePicker } from '../shared/datepicker.js';
 import { dateKey, isTodayOrBefore } from '../shared/format.js';
@@ -68,7 +68,7 @@ function clearAllErrors(form) {
 
 function setSubmitting(button, busy) {
   const label = button.querySelector('[data-submit-label]');
-  if (label) label.textContent = busy ? 'Booking Appointment...' : 'Book Appointment';
+  if (label) label.textContent = busy ? t('Booking Appointment...') : t('Book Appointment');
   button.disabled = busy;
 }
 
@@ -164,13 +164,35 @@ onReady(() => {
 
   let hasSubmitted = false;
 
+  const collectValues = () => {
+    const department = departmentSelect.getValue();
+    return {
+      department: department || undefined,
+      doctor: department ? doctorSelect.getValue() : undefined,
+      date: datePicker.getValue() || undefined,
+      time: timeSelect.getValue() || undefined,
+      reason: reasonInput.value,
+    };
+  };
+
   reasonInput.addEventListener('input', () => {
     if (!hasSubmitted) return;
     setFieldError(
       form,
       'reason',
-      minChars(reasonInput.value, 10) ? '' : MESSAGES.appointmentReasonMin
+      minChars(reasonInput.value, 10)
+        ? ''
+        : getMessages(getLanguage()).appointmentReasonMin
     );
+  });
+
+  window.addEventListener('apnadoc:languagechange', () => {
+    if (!hasSubmitted) return;
+    clearAllErrors(form);
+    const errors = validateAppointment(collectValues());
+    if (Object.keys(errors).length) {
+      showErrors(form, errors);
+    }
   });
 
   form.addEventListener('submit', async (event) => {
@@ -178,14 +200,7 @@ onReady(() => {
     hasSubmitted = true;
     clearAllErrors(form);
 
-    const department = departmentSelect.getValue();
-    const values = {
-      department: department || undefined,
-      doctor: department ? doctorSelect.getValue() : undefined,
-      date: datePicker.getValue() || undefined,
-      time: timeSelect.getValue() || undefined,
-      reason: reasonInput.value,
-    };
+    const values = collectValues();
 
     const errors = validateAppointment(values);
     if (Object.keys(errors).length) {
@@ -216,7 +231,7 @@ onReady(() => {
         showErrors(form, error.fieldErrors);
         focusFirstInvalid(form, error.fieldErrors);
       }
-      showFormError(form, error.message || 'Something went wrong. Please try again.');
+      showFormError(form, error.message || t('Something went wrong. Please try again.'));
     }
   });
 });

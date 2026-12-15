@@ -3,15 +3,15 @@
     <div class="admin-heading">
       <a href="/dashboard" class="btn btn--outline admin-back">
         <span data-icon="ArrowLeft" data-size="4" data-icon-class="mr-2"></span>
-        डैशबोर्ड पर वापस जाएं
+        Back to Dashboard
       </a>
       <div class="admin-patient-heading">
         <div class="admin-patient-heading__icon">
           <span data-icon="Heart" data-size="6"></span>
         </div>
-        <h1 class="admin-patient-heading__title">रोगी प्रबंधन</h1>
+        <h1 class="admin-patient-heading__title">Patient Management</h1>
       </div>
-      <p class="admin-subtitle">सभी पंजीकृत रोगियों को देखें और प्रबंधित करें</p>
+      <p class="admin-subtitle">View and manage all registered patients</p>
     </div>
 
     <div class="admin-stats admin-stats--patients">
@@ -20,7 +20,7 @@
           <div class="admin-patient-stat__row">
             <div>
               <div class="admin-stat__value" data-stat="total">0</div>
-              <div class="admin-stat__label">कुल रोगी</div>
+              <div class="admin-stat__label">Total Patients</div>
             </div>
             <span class="admin-patient-stat__icon" data-icon="User" data-size="8"></span>
           </div>
@@ -32,7 +32,7 @@
           <div class="admin-patient-stat__row">
             <div>
               <div class="admin-stat__value" data-stat="active">0</div>
-              <div class="admin-stat__label">सक्रिय रोगी</div>
+              <div class="admin-stat__label">Active Patients</div>
             </div>
             <span class="admin-patient-stat__icon" data-icon="Heart" data-size="8"></span>
           </div>
@@ -44,7 +44,7 @@
           <div class="admin-patient-stat__row">
             <div>
               <div class="admin-stat__value" data-stat="inactive">0</div>
-              <div class="admin-stat__label">निष्क्रिय रोगी</div>
+              <div class="admin-stat__label">Inactive Patients</div>
             </div>
             <span class="admin-patient-stat__icon" data-icon="User" data-size="8"></span>
           </div>
@@ -61,14 +61,14 @@
               <input
                 type="search"
                 class="input input--pl-10 admin-filter-input--orange"
-                placeholder="नाम, ईमेल या फोन नंबर से खोजें..."
-                aria-label="रोगियों को खोजें"
+                placeholder="Search by name, email, or phone number..."
+                aria-label="Search patients"
                 data-admin-search
               >
             </div>
           </div>
           <div class="admin-filters__select">
-            <div class="select" data-select="status-filter" data-label="रोगी स्थिति फ़िल्टर">
+            <div class="select" data-select="status-filter" data-label="Filter patients by status">
               <button
                 type="button"
                 class="input select__trigger select__trigger--filter admin-filter-select--orange"
@@ -77,7 +77,7 @@
                 aria-expanded="false"
               >
                 <span data-icon="Filter" data-size="4" data-icon-class="mr-2"></span>
-                <span class="select__value" data-select-value>सभी स्थिति</span>
+                <span class="select__value" data-select-value>All Status</span>
                 <span class="select__chevron" data-icon="ChevronDown" data-size="4"></span>
               </button>
               <div class="select__popup" data-select-popup hidden>
@@ -94,8 +94,8 @@
     <div class="card admin-empty" data-admin-empty hidden>
       <div class="card__content admin-empty__content">
         <span data-icon="User" data-size="12" data-icon-class="text-gray-400"></span>
-        <h3 class="admin-empty__title">कोई रोगी नहीं मिला</h3>
-        <p class="admin-empty__text">आपके वर्तमान फिल्टर से कोई रोगी मेल नहीं खाता।</p>
+        <h3 class="admin-empty__title">No patients found</h3>
+        <p class="admin-empty__text">No patients match your current filters.</p>
       </div>
     </div>
   </div>

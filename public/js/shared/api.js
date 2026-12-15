@@ -1,3 +1,6 @@
+import { getLanguage } from './i18n.js';
+import { localizeApiMessage } from './messages.js';
+
 export class ApiError extends Error {
   constructor(message, { status = 0, data = null } = {}) {
     super(message);
@@ -8,9 +11,21 @@ export class ApiError extends Error {
   }
 }
 
+function localizeFieldErrors(fieldErrors, language) {
+  if (!fieldErrors) return fieldErrors;
+  return Object.fromEntries(
+    Object.entries(fieldErrors).map(([field, message]) => [
+      field,
+      localizeApiMessage(message, language),
+    ])
+  );
+}
+
 export async function apiFetch(path, { method = 'GET', body, headers = {} } = {}) {
+  const language = getLanguage();
   const requestHeaders = {
     Accept: 'application/json',
+    'Accept-Language': language,
     ...headers,
   };
 
@@ -27,7 +42,9 @@ export async function apiFetch(path, { method = 'GET', body, headers = {} } = {}
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new ApiError('Unable to connect. Please try again.', { status: 0 });
+    throw new ApiError(localizeApiMessage('Unable to connect. Please try again.', language), {
+      status: 0,
+    });
   }
 
   let data = null;
@@ -41,10 +58,19 @@ export async function apiFetch(path, { method = 'GET', body, headers = {} } = {}
   }
 
   if (!response.ok) {
-    throw new ApiError(data?.error || 'Something went wrong. Please try again.', {
-      status: response.status,
-      data,
-    });
+    const localizedData = data
+      ? { ...data, fieldErrors: localizeFieldErrors(data.fieldErrors, language) }
+      : data;
+    throw new ApiError(
+      localizeApiMessage(
+        data?.error || 'Something went wrong. Please try again.',
+        language
+      ),
+      {
+        status: response.status,
+        data: localizedData,
+      }
+    );
   }
 
   return data;

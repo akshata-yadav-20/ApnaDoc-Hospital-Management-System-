@@ -1,6 +1,8 @@
+import { initI18n, t } from '../shared/i18n.js';
 import { apiFetch } from '../shared/api.js';
-import { $, createEl, onReady } from '../shared/dom.js';
+import { $, clear, createEl, onReady } from '../shared/dom.js';
 import { icon } from '../shared/icons.js';
+import { formatListDate } from '../shared/format.js';
 
 const STATUS_CLASSES = {
   confirmed: 'badge--green',
@@ -9,11 +11,18 @@ const STATUS_CLASSES = {
   completed: 'badge--gray',
 };
 
+const STATUS_LABELS = {
+  confirmed: 'Confirmed',
+  pending: 'Pending',
+  cancelled: 'Cancelled',
+  completed: 'Completed',
+};
+
 function badge(status) {
   const className = STATUS_CLASSES[status] || 'badge--gray';
   return createEl('span', {
     className: `badge ${className}`,
-    text: status.charAt(0).toUpperCase() + status.slice(1),
+    text: t(STATUS_LABELS[status] || status.charAt(0).toUpperCase() + status.slice(1)),
   });
 }
 
@@ -34,7 +43,7 @@ function renderAppointment(appointment) {
   const title = createEl('h2', { className: 'appointment-card__title' });
   title.append(
     createEl('span', { html: icon('Stethoscope', { size: 5 }) }),
-    createEl('span', { text: appointment.department })
+    createEl('span', { text: t(appointment.department) })
   );
 
   const doctor = createEl('p', { className: 'appointment-card__doctor' });
@@ -48,10 +57,15 @@ function renderAppointment(appointment) {
 
   const content = createEl('div', { className: 'card__content' });
   const grid = createEl('div', { className: 'appointment-card__grid' });
+  const reason = createEl('p', {
+    className: 'appointment-card__reason',
+    text: appointment.reason,
+  });
+  reason.setAttribute('data-no-i18n', '');
   grid.append(
-    meta('Calendar', new Date(appointment.date).toLocaleDateString()),
+    meta('Calendar', formatListDate(appointment.date)),
     meta('Clock', appointment.time),
-    createEl('p', { className: 'appointment-card__reason', text: appointment.reason })
+    reason
   );
 
   const actions = createEl('div', { className: 'appointment-card__actions' });
@@ -59,7 +73,7 @@ function renderAppointment(appointment) {
     actions.append(
       createEl('button', {
         className: 'btn btn--outline btn--sm',
-        text: 'Cancel',
+        text: t('Cancel'),
         attrs: { type: 'button' },
       })
     );
@@ -67,7 +81,7 @@ function renderAppointment(appointment) {
   actions.append(
     createEl('button', {
       className: 'btn btn--outline btn--sm',
-      text: 'Reschedule',
+      text: t('Reschedule'),
       attrs: { type: 'button' },
     })
   );
@@ -77,32 +91,44 @@ function renderAppointment(appointment) {
   return card;
 }
 
-async function loadAppointments() {
+onReady(() => {
+  initI18n();
+
   const loading = $('[data-appointments-loading]');
   const list = $('[data-appointments-list]');
   const empty = $('[data-appointments-empty]');
+  let appointments = [];
+  let loaded = false;
 
-  try {
-    const data = await apiFetch('/api/appointments');
-    const appointments = data?.appointments || [];
-
-    loading.hidden = true;
+  function render() {
+    if (!loaded) return;
+    clear(list);
     if (!appointments.length) {
+      list.hidden = true;
       empty.hidden = false;
       return;
     }
-
+    empty.hidden = true;
     list.hidden = false;
-    appointments.forEach((appointment) => {
-      list.append(renderAppointment(appointment));
-    });
-  } catch (error) {
-    loading.hidden = true;
-    empty.hidden = false;
-    console.error(error);
+    appointments.forEach((appointment) => list.append(renderAppointment(appointment)));
   }
-}
 
-onReady(() => {
+  async function loadAppointments() {
+    try {
+      const data = await apiFetch('/api/appointments');
+      appointments = data?.appointments || [];
+      loaded = true;
+      loading.hidden = true;
+      render();
+    } catch (error) {
+      loaded = true;
+      loading.hidden = true;
+      empty.hidden = false;
+      console.error(error);
+    }
+  }
+
+  window.addEventListener('apnadoc:languagechange', render);
+
   loadAppointments();
 });

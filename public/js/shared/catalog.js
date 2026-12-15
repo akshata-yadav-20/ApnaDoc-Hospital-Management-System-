@@ -137,37 +137,6 @@ export const EMERGENCY_SERVICES = [
   },
 ];
 
-export const TRANSLATIONS = {
-  en: {
-    welcome: 'Welcome to ApnaDoc',
-    tagline: 'Your Health, Our Priority',
-    bookAppointment: 'Book Appointment',
-    bookBed: 'Book Bed',
-    aiAssistant: 'AI Health Assistant',
-    emergency: 'Emergency Services',
-    login: 'Login',
-    register: 'Register',
-    dashboard: 'Dashboard',
-    logout: 'Logout',
-    myAppointments: 'My Appointments',
-    contactSupport: 'Contact Support',
-  },
-  hi: {
-    welcome: 'अपनाडॉक में आपका स्वागत है',
-    tagline: 'आपका स्वास्थ्य, हमारी प्राथमिकता',
-    bookAppointment: 'अपॉइंटमेंट बुक करें',
-    bookBed: 'बेड बुक करें',
-    aiAssistant: 'एआई स्वास्थ्य सहायक',
-    emergency: 'आपातकालीन सेवाएं',
-    login: 'लॉगिन',
-    register: 'रजिस्टर करें',
-    dashboard: 'डैशबोर्ड',
-    logout: 'लॉगआउट',
-    myAppointments: 'मेरी अपॉइंटमेंट्स',
-    contactSupport: 'सहायता संपर्क',
-  },
-};
-
 export function findDepartment(value) {
   if (!value) return null;
   const needle = String(value).toLowerCase();

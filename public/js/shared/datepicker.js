@@ -1,15 +1,17 @@
 import { createEl, clear, setHidden } from './dom.js';
 import { icon } from './icons.js';
+import { t } from './i18n.js';
 import {
   addMonths,
   dateKey,
   formatMonthYear,
   formatPPP,
+  getWeekdayLabels,
+  getWeekdayNames,
   isSameDay,
   monthGrid,
   startOfDay,
   todayStart,
-  WEEKDAY_LABELS,
 } from './format.js';
 
 const OPEN_EVENT = 'apnadoc:datepickeropen';
@@ -22,12 +24,14 @@ export function createDatePicker(element, config = {}) {
   }
 
   const {
-    placeholder = 'Pick a date',
+    placeholder: initialPlaceholder = 'Pick a date',
     onChange = () => {},
     disabledDate = () => false,
     initialValue = null,
     ariaLabel = 'Choose date',
   } = config;
+
+  let placeholder = initialPlaceholder;
 
   let selected = initialValue ? startOfDay(initialValue) : null;
   let viewMonth = new Date(
@@ -56,7 +60,7 @@ export function createDatePicker(element, config = {}) {
   const header = createEl('div', { className: 'calendar__header' });
   const prevButton = createEl('button', {
     className: 'calendar__nav calendar__nav--prev',
-    attrs: { type: 'button', 'aria-label': 'Go to previous month' },
+    attrs: { type: 'button', 'aria-label': t('Go to previous month') },
     html: icon('ChevronLeft', { size: 4 }),
   });
   const caption = createEl('div', {
@@ -65,7 +69,7 @@ export function createDatePicker(element, config = {}) {
   });
   const nextButton = createEl('button', {
     className: 'calendar__nav calendar__nav--next',
-    attrs: { type: 'button', 'aria-label': 'Go to next month' },
+    attrs: { type: 'button', 'aria-label': t('Go to next month') },
     html: icon('ChevronRight', { size: 4 }),
   });
   header.append(prevButton, caption, nextButton);
@@ -76,31 +80,31 @@ export function createDatePicker(element, config = {}) {
   });
   const thead = createEl('thead');
   const headRow = createEl('tr', { className: 'calendar__head-row', attrs: { role: 'row' } });
-  WEEKDAY_LABELS.forEach((label, index) => {
-    const fullDay = [
-      'Sunday',
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-    ][index];
-    const span = createEl('span', {
-      text: label,
-      attrs: { 'aria-hidden': 'true' },
+
+  const renderWeekdayHeader = () => {
+    clear(headRow);
+    const labels = getWeekdayLabels();
+    const fullNames = getWeekdayNames();
+    labels.forEach((label, index) => {
+      const fullDay = fullNames[index];
+      const span = createEl('span', {
+        text: label,
+        attrs: { 'aria-hidden': 'true' },
+      });
+      headRow.append(
+        createEl(
+          'th',
+          {
+            className: 'calendar__head-cell',
+            attrs: { scope: 'col', abbr: fullDay, 'aria-label': fullDay },
+          },
+          [span]
+        )
+      );
     });
-    headRow.append(
-      createEl(
-        'th',
-        {
-          className: 'calendar__head-cell',
-          attrs: { scope: 'col', abbr: fullDay, 'aria-label': fullDay },
-        },
-        [span]
-      )
-    );
-  });
+  };
+
+  renderWeekdayHeader();
   thead.append(headRow);
   const tbody = createEl('tbody');
   table.append(thead, tbody);
@@ -108,8 +112,9 @@ export function createDatePicker(element, config = {}) {
   popover.append(calendar);
 
   const updateTrigger = () => {
+    if (ariaLabel) trigger.setAttribute('aria-label', t(ariaLabel));
     if (!valueEl) return;
-    valueEl.textContent = selected ? formatPPP(selected) : placeholder;
+    valueEl.textContent = selected ? formatPPP(selected) : t(placeholder);
     valueEl.classList.toggle('is-placeholder', !selected);
     trigger.setAttribute('aria-expanded', String(open));
     trigger.setAttribute('aria-disabled', String(isDisabled));
@@ -299,10 +304,25 @@ export function createDatePicker(element, config = {}) {
     if (open && !element.contains(event.target)) close();
   });
 
+  const refresh = () => {
+    prevButton.setAttribute('aria-label', t('Go to previous month'));
+    nextButton.setAttribute('aria-label', t('Go to next month'));
+    renderWeekdayHeader();
+    updateTrigger();
+    if (open) renderCalendar();
+  };
+
+  window.addEventListener('apnadoc:languagechange', refresh);
+
   updateTrigger();
 
   return {
     getValue: () => (selected ? new Date(selected) : null),
+    setPlaceholder(nextPlaceholder) {
+      placeholder = nextPlaceholder;
+      updateTrigger();
+    },
+    refresh,
     setValue(nextValue, optionsArg = {}) {
       selected = nextValue ? startOfDay(nextValue) : null;
       updateTrigger();

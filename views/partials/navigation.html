@@ -58,7 +58,7 @@
             aria-expanded="false"
           >
             <span data-icon="{{ROLE_ICON}}" data-size="4"></span>
-            <span>{{USER_NAME}}</span>
+            <span data-no-i18n>{{USER_NAME}}</span>
           </button>
           <div
             class="menu__panel menu__panel--end"
@@ -136,7 +136,7 @@
 
         {{#if user}}
         <div class="site-nav__mobile-section site-nav__mobile-account">
-          <p class="site-nav__mobile-label">Welcome, {{USER_NAME}}</p>
+          <p class="site-nav__mobile-label"><span>Welcome</span>, <span data-no-i18n>{{USER_NAME}}</span></p>
           <a href="/dashboard" class="btn btn--outline site-nav__mobile-action">
             <span data-icon="LayoutDashboard" data-size="4"></span>
             <span data-i18n="dashboard">Dashboard</span>

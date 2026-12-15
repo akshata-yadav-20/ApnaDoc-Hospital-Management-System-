@@ -1,4 +1,4 @@
-import { initI18n } from '../shared/i18n.js';
+import { initI18n, t } from '../shared/i18n.js';
 import { hydrateIcons } from '../shared/icons.js';
 import { $, $$, onReady, setHidden } from '../shared/dom.js';
 import { validateContact } from '../shared/validation.js';
@@ -77,12 +77,18 @@ onReady(() => {
   function setSubmitting(busy) {
     submit.disabled = busy;
     if (submitLabel) {
-      submitLabel.textContent = busy ? 'Sending Message...' : 'Send Message';
+      submitLabel.textContent = busy ? t('Sending Message...') : t('Send Message');
     }
     if (submitIcon) {
       submitIcon.hidden = busy;
     }
   }
+
+  window.addEventListener('apnadoc:languagechange', () => {
+    if (!submit.disabled && submitLabel) {
+      submitLabel.textContent = t('Send Message');
+    }
+  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();

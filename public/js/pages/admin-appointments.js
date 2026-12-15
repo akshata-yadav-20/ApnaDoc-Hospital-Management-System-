@@ -1,8 +1,9 @@
-import { initI18n } from '../shared/i18n.js';
+import { initI18n, t } from '../shared/i18n.js';
 import { hydrateIcons, icon } from '../shared/icons.js';
 import { $, createEl, clear, onReady, setHidden } from '../shared/dom.js';
 import { apiFetch } from '../shared/api.js';
 import { createSelect } from '../shared/select.js';
+import { formatListDate } from '../shared/format.js';
 
 const STATUS = {
   pending: { label: 'Pending', badge: 'admin-badge--yellow', icon: 'Clock3' },
@@ -18,7 +19,7 @@ function statusBadge(status) {
   });
   badge.append(
     createEl('span', { html: icon(config.icon, { size: 4 }) }),
-    createEl('span', { text: config.label })
+    createEl('span', { text: t(config.label) })
   );
   return badge;
 }
@@ -31,7 +32,13 @@ function detail(iconName, lines) {
   });
   const body = createEl('div');
   lines.forEach((line) => {
-    body.append(createEl('div', { className: line.className, text: line.text }));
+    body.append(
+      createEl('div', {
+        className: line.className,
+        text: line.text,
+        attrs: line.attrs,
+      })
+    );
   });
   wrap.append(iconWrap, body);
   return wrap;
@@ -45,7 +52,7 @@ function actionButton(label, iconName, className, onClick) {
   if (iconName) {
     button.append(createEl('span', { html: icon(iconName, { size: 4 }) }));
   }
-  button.append(createEl('span', { text: label }));
+  button.append(createEl('span', { text: t(label) }));
   button.addEventListener('click', () => onClick(button));
   return button;
 }
@@ -121,11 +128,12 @@ onReady(() => {
     const title = createEl('h2', { className: 'card__title admin-card__title' });
     title.append(
       createEl('span', { html: icon('User', { size: 5 }) }),
-      createEl('span', { text: appointment.patientName })
+      createEl('span', { text: appointment.patientName, attrs: { 'data-no-i18n': '' } })
     );
     const meta = createEl('p', {
       className: 'card__description admin-card__meta',
       text: `${appointment.patientEmail} • ${appointment.patientPhone}`,
+      attrs: { 'data-no-i18n': '' },
     });
     patient.append(title, meta);
     top.append(patient, statusBadge(appointment.status));
@@ -135,13 +143,17 @@ onReady(() => {
     const grid = createEl('div', { className: 'admin-detail-grid' });
     grid.append(
       detail('Stethoscope', [
-        { className: 'admin-detail__label', text: appointment.department },
-        { className: 'admin-detail__meta', text: appointment.doctor },
+        { className: 'admin-detail__label', text: t(appointment.department) },
+        {
+          className: 'admin-detail__meta',
+          text: appointment.doctor,
+          attrs: { 'data-no-i18n': '' },
+        },
       ]),
       detail('Calendar', [
         {
           className: 'admin-detail__text',
-          text: new Date(appointment.date).toLocaleDateString(),
+          text: formatListDate(new Date(appointment.date)),
         },
       ]),
       detail('Clock', [
@@ -149,15 +161,18 @@ onReady(() => {
       ]),
       createEl('div', {
         className: 'admin-detail__text',
-        text: `Booked: ${new Date(appointment.createdAt).toLocaleDateString()}`,
+        text: `${t('Booked:')} ${formatListDate(new Date(appointment.createdAt))}`,
       })
     );
 
     const reason = createEl('div', { className: 'admin-reason' });
     const reasonText = createEl('p', { className: 'admin-reason__text' });
     reasonText.append(
-      createEl('strong', { text: 'Reason: ' }),
-      document.createTextNode(appointment.reason)
+      createEl('strong', { text: `${t('Reason:')} ` }),
+      createEl('span', {
+        text: appointment.reason,
+        attrs: { 'data-no-i18n': '' },
+      })
     );
     reason.append(reasonText);
 
@@ -217,6 +232,10 @@ onReady(() => {
   }
 
   search.addEventListener('input', renderList);
+
+  window.addEventListener('apnadoc:languagechange', () => {
+    if (appointments.length) renderList();
+  });
 
   apiFetch('/api/admin/appointments')
     .then((data) => {

@@ -15,8 +15,8 @@ ApnaDoc is a bilingual (English/Hindi) healthcare web application built with ser
 - Appointment list with status badges, doctor/department details, date, time, and reason.
 - Appointment booking with cascading department → doctor → time selection, a custom accessible date picker, validation, success screen, and SMS confirmation.
 - Bed booking with bed type, ward, admission/discharge dates, emergency contact, reason, medical history, validation, success screen, and SMS confirmation.
-- Bilingual AI health assistant with quick questions, typing indicator, Enter-to-send, auto-scroll, and server-side OpenAI integration.
-- Language toggle (English/हिंदी) persisted in `localStorage`; page content is translated without reloading.
+- Bilingual AI health assistant with quick questions, typing indicator, Enter-to-send, auto-scroll, language-specific replies, and server-side OpenAI integration.
+- Language toggle (English/हिंदी) persisted in `localStorage`; page content, validation messages, widgets, and AI replies follow the selected language without reloading.
 
 ### Admin
 - Dashboard with links to all management screens.
@@ -28,7 +28,7 @@ ApnaDoc is a bilingual (English/Hindi) healthcare web application built with ser
   - `confirmed → occupied | cancelled`
   - `occupied → discharged`
   - Confirming a bed assigns a ward bed number (`ICU-`, `P-`, `G-`) only when one is not already present.
-- Patient directory with search, status and blood-group filtering, contact details, medical history, and last-visit information.
+- Patient directory with search, status filtering, contact details, medical history, and last-visit information.
 
 ## Technology
 
@@ -69,7 +69,7 @@ apnadoc/
 ├── tests/
 │   ├── api/                 # supertest API and auth tests
 │   ├── e2e/                 # Playwright browser tests
-│   └── unit/                # validation, dates, transitions, SMS helpers
+│   └── unit/                # validation, chat fallbacks, dates, transitions, SMS helpers
 ├── views/                   # layout, partials, and page templates
 ├── .env.example
 ├── package.json
@@ -172,7 +172,7 @@ All API responses are JSON. Session-authenticated endpoints require the `apnadoc
 | `GET` | `/api/appointments` | Patient | List the signed-in patient's appointments. |
 | `POST` | `/api/appointments` | Patient | Validate and create an appointment. |
 | `POST` | `/api/bed-bookings` | Patient | Validate, create, and assign a pending bed booking. |
-| `POST` | `/api/chat` | Patient | Send a message to the AI assistant. Rate limited. |
+| `POST` | `/api/chat` | Patient | Send a message to the AI assistant, optionally with `language: "en" \| "hi"` (defaults to `en`). Rate limited. |
 | `GET` | `/api/admin/appointments` | Admin | List all appointments, ordered by ID. |
 | `GET` | `/api/admin/bed-bookings` | Admin | List all bed bookings, ordered by ID. |
 | `GET` | `/api/admin/patients` | Admin | List patient records, ordered by ID. |
@@ -201,13 +201,13 @@ Patient bed bookings receive a number in the range `B-1` through `B-100`; that s
 
 ## AI assistant
 
-The server keeps the full bilingual medical system prompt and both fallback responses. It calls the OpenAI chat completions API with:
+The server keeps a language-specific medical system prompt and matching fallback responses. The `language` field on `POST /api/chat` selects English (the default) or Hindi, and replies are requested only in that language. It calls the OpenAI chat completions API with:
 
 - `model: process.env.OPENAI_MODEL || 'gpt-6-luna'`
 - `reasoning_effort: 'none'`
 - `max_completion_tokens: 500`
 
-No `temperature` or `max_tokens` parameter is sent. When the key is missing, or when the provider fails, a safe demo/error reply is returned. Chat messages are rendered with `textContent`, so HTML and markdown characters appear literally.
+No `temperature` or `max_tokens` parameter is sent. When the key is missing, or when the provider fails, a safe demo/error reply in the selected language is returned. Chat messages are rendered with `textContent`, so HTML and markdown characters appear literally.
 
 ## Security
 
@@ -243,7 +243,7 @@ Then run the browser suite:
 npm run test:e2e
 ```
 
-The four Playwright tests cover session and language persistence, the AI typing indicator with literal HTML rendering, admin appointment confirmation surviving a reload, and geolocation-based emergency sorting.
+The Playwright suite covers session and language persistence, full-page and AI language switching, localized admin lists and forms, the AI typing indicator with literal HTML rendering, admin appointment confirmation surviving a reload, and geolocation-based emergency sorting.
 
 ## Intentional demo behavior
 

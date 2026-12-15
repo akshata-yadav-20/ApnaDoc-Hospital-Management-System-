@@ -1,7 +1,16 @@
-import { LANGUAGES, TRANSLATIONS } from './catalog.js';
+import { LANGUAGES } from './catalog.js';
+import { TEXT_TRANSLATIONS } from './i18n-catalog.js';
 
 const LANGUAGE_KEY = 'apnadoc.language';
 const DEFAULT_LANGUAGE = 'en';
+const TRANSLATABLE_ATTRIBUTES = ['placeholder', 'aria-label', 'title', 'alt'];
+const SKIP_SELECTOR = 'script, style, noscript, svg, textarea, [data-no-i18n]';
+
+const textOriginals = new WeakMap();
+const attributeOriginals = new WeakMap();
+
+let initialized = false;
+let observer = null;
 
 export function getStoredLanguage() {
   try {
@@ -18,9 +27,19 @@ export function getLanguage() {
   return currentLanguage;
 }
 
+function normalize(value) {
+  return String(value ?? '').replace(/\s+/g, ' ').trim();
+}
+
 export function translate(key, language = currentLanguage) {
-  const dictionary = TRANSLATIONS[language] || TRANSLATIONS.en;
-  return dictionary[key] ?? key;
+  return t(key, language);
+}
+
+export function t(source, language = currentLanguage) {
+  if (source === null || source === undefined) return source;
+  const text = String(source);
+  if (language !== 'hi') return text;
+  return TEXT_TRANSLATIONS[normalize(text)] ?? text;
 }
 
 export function setLanguage(language) {
@@ -38,13 +57,118 @@ export function getLanguages() {
   return LANGUAGES;
 }
 
+function translateTextNode(node) {
+  const raw = node.nodeValue;
+  const source = normalize(raw);
+  if (!source) return;
+
+  if (currentLanguage === 'hi') {
+    const translated = TEXT_TRANSLATIONS[source];
+    if (!translated) return;
+    if (!textOriginals.has(node)) textOriginals.set(node, raw);
+    const leading = raw.match(/^\s*/)?.[0] || '';
+    const trailing = raw.match(/\s*$/)?.[0] || '';
+    node.nodeValue = `${leading}${translated}${trailing}`;
+    return;
+  }
+
+  if (textOriginals.has(node)) {
+    const original = textOriginals.get(node);
+    if (node.nodeValue !== original) {
+      node.nodeValue = original;
+    }
+  }
+}
+
+function translateTextNodes(root) {
+  if (!root) return;
+  if (root.nodeType === Node.TEXT_NODE) {
+    if (!root.parentElement?.closest(SKIP_SELECTOR)) {
+      translateTextNode(root);
+    }
+    return;
+  }
+
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  let node = walker.nextNode();
+
+  while (node) {
+    if (!node.parentElement?.closest(SKIP_SELECTOR)) {
+      nodes.push(node);
+    }
+    node = walker.nextNode();
+  }
+
+  nodes.forEach(translateTextNode);
+}
+
+function translateAttributes(root) {
+  if (!root || root.nodeType !== Node.ELEMENT_NODE) return;
+  const elements = [root, ...root.querySelectorAll('*')];
+
+  elements.forEach((element) => {
+    if (!(element instanceof Element)) return;
+    if (element.closest('script, style, noscript, svg, [data-no-i18n]')) return;
+
+    TRANSLATABLE_ATTRIBUTES.forEach((attribute) => {
+      const raw = element.getAttribute(attribute);
+      if (!raw) return;
+      const source = normalize(raw);
+      if (!source) return;
+
+      let originals = attributeOriginals.get(element);
+      if (!originals) {
+        originals = new Map();
+        attributeOriginals.set(element, originals);
+      }
+
+      if (currentLanguage === 'hi') {
+        const translated = TEXT_TRANSLATIONS[source];
+        if (!translated) return;
+        if (!originals.has(attribute)) originals.set(attribute, raw);
+        element.setAttribute(attribute, translated);
+        return;
+      }
+
+      if (originals.has(attribute)) {
+        const original = originals.get(attribute);
+        if (element.getAttribute(attribute) !== original) {
+          element.setAttribute(attribute, original);
+        }
+      }
+    });
+  });
+}
+
+function translateAddedNode(node) {
+  if (currentLanguage !== 'hi') return;
+  if (node.nodeType === Node.TEXT_NODE) {
+    translateTextNodes(node);
+    return;
+  }
+  if (node.nodeType !== Node.ELEMENT_NODE) return;
+  if (node.closest('[data-no-i18n]')) return;
+  translateTextNodes(node);
+  translateAttributes(node);
+}
+
+function startObserver() {
+  if (observer || typeof MutationObserver === 'undefined') return;
+  observer = new MutationObserver((mutations) => {
+    if (currentLanguage !== 'hi') return;
+    mutations.forEach((mutation) => {
+      mutation.addedNodes.forEach(translateAddedNode);
+    });
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+}
+
 export function applyLanguage() {
   document.documentElement.lang = currentLanguage;
 
-  document.querySelectorAll('[data-i18n]').forEach((element) => {
-    const key = element.getAttribute('data-i18n');
-    element.textContent = translate(key);
-  });
+  translateTextNodes(document.body);
+  translateAttributes(document.body);
 
   const languageInfo = LANGUAGES.find((item) => item.code === currentLanguage);
 
@@ -67,12 +191,17 @@ export function applyLanguage() {
   });
 
   window.dispatchEvent(
-    new CustomEvent('apnadoc:languagechange', { detail: { language: currentLanguage } })
+    new CustomEvent('apnadoc:languagechange', {
+      detail: { language: currentLanguage },
+    })
   );
 }
 
 export function initI18n() {
   applyLanguage();
+
+  if (initialized) return;
+  initialized = true;
 
   document.querySelectorAll('[data-language-option]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -80,4 +209,6 @@ export function initI18n() {
       setLanguage(language);
     });
   });
+
+  startObserver();
 }

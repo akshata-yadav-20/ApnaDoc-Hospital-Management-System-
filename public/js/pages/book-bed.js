@@ -1,10 +1,10 @@
 import { BED_TYPES, WARDS } from '../shared/catalog.js';
-import { initI18n } from '../shared/i18n.js';
+import { getLanguage, initI18n, t } from '../shared/i18n.js';
 import { hydrateIcons } from '../shared/icons.js';
 import { $, onReady, setHidden } from '../shared/dom.js';
 import { apiFetch } from '../shared/api.js';
 import { validateBedBooking, minChars } from '../shared/validation.js';
-import { MESSAGES } from '../shared/messages.js';
+import { getMessages } from '../shared/messages.js';
 import { createSelect } from '../shared/select.js';
 import { createDatePicker } from '../shared/datepicker.js';
 import {
@@ -73,7 +73,7 @@ function clearAllErrors(form) {
 
 function setSubmitting(button, busy) {
   const label = button.querySelector('[data-submit-label]');
-  if (label) label.textContent = busy ? 'Booking Bed...' : 'Book Bed';
+  if (label) label.textContent = busy ? t('Booking Bed...') : t('Book Bed');
   button.disabled = busy;
 }
 
@@ -94,20 +94,24 @@ onReady(() => {
     options: BED_TYPES.map((type) => ({
       value: type.id,
       label: type.name,
-      price: `$${type.price}/day`,
+      price: `$${type.price} per day`,
       icon: 'Bed',
     })),
-    onChange(value) {
-      const type = BED_TYPES.find((item) => item.id === value);
-      if (type && costHint) {
-        costHint.textContent = `Cost: $${type.price} per day`;
-        costHint.hidden = false;
-      } else if (costHint) {
-        costHint.textContent = '';
-        costHint.hidden = true;
-      }
+    onChange() {
+      updateCostHint();
     },
   });
+
+  const updateCostHint = () => {
+    const type = BED_TYPES.find((item) => item.id === bedTypeSelect.getValue());
+    if (type && costHint) {
+      costHint.textContent = `${t('Cost:')} $${type.price} ${t('per day')}`;
+      costHint.hidden = false;
+    } else if (costHint) {
+      costHint.textContent = '';
+      costHint.hidden = true;
+    }
+  };
 
   const wardSelect = createSelect(form.querySelector('[data-select="ward"]'), {
     placeholder: 'Select ward',
@@ -143,11 +147,33 @@ onReady(() => {
   let hasSubmitted = false;
 
   const textValidators = {
-    reason: (value) => (minChars(value, 10) ? '' : MESSAGES.bedReasonMin),
+    reason: (value) =>
+      minChars(value, 10) ? '' : getMessages(getLanguage()).bedReasonMin,
     emergencyContact: (value) =>
-      minChars(value, 10) ? '' : MESSAGES.emergencyContactRequired,
-    medicalHistory: (value) => (minChars(value, 5) ? '' : MESSAGES.medicalHistoryMin),
+      minChars(value, 10)
+        ? ''
+        : getMessages(getLanguage()).emergencyContactRequired,
+    medicalHistory: (value) =>
+      minChars(value, 5) ? '' : getMessages(getLanguage()).medicalHistoryMin,
   };
+
+  window.addEventListener('apnadoc:languagechange', () => {
+    updateCostHint();
+    if (!hasSubmitted) return;
+    clearAllErrors(form);
+    const errors = validateBedBooking({
+      bedType: bedTypeSelect.getValue() || undefined,
+      ward: wardSelect.getValue() || undefined,
+      admissionDate: admissionPicker.getValue() || undefined,
+      dischargeDate: dischargePicker.getValue() || undefined,
+      reason: form.querySelector('[name="reason"]').value,
+      emergencyContact: form.querySelector('[name="emergencyContact"]').value,
+      medicalHistory: form.querySelector('[name="medicalHistory"]').value,
+    });
+    if (Object.keys(errors).length) {
+      showErrors(form, errors);
+    }
+  });
 
   form.querySelectorAll('input, textarea').forEach((input) => {
     input.addEventListener('input', () => {
@@ -175,7 +201,7 @@ onReady(() => {
     const errors = validateBedBooking(values);
     if (values.dischargeDate && values.admissionDate) {
       if (isBeforeDay(values.dischargeDate, values.admissionDate)) {
-        errors.dischargeDate = 'Discharge date cannot be before the admission date';
+        errors.dischargeDate = getMessages(getLanguage()).dischargeBeforeAdmission;
       }
     }
 
@@ -209,7 +235,7 @@ onReady(() => {
         showErrors(form, error.fieldErrors);
         focusFirstInvalid(form, error.fieldErrors);
       }
-      showFormError(form, error.message || 'Something went wrong. Please try again.');
+      showFormError(form, error.message || t('Something went wrong. Please try again.'));
     }
   });
 });

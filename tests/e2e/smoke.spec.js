@@ -57,6 +57,102 @@ test('patient login and language choice persist across reloads', async ({ page }
   await expect(page.locator('[data-language-name]').first()).toHaveText('हिंदी');
 });
 
+test('all page content and AI chat follow the selected language', async ({ page }) => {
+  await loginPatient(page);
+
+  await page.evaluate(() => localStorage.setItem('apnadoc.language', 'hi'));
+  await page.goto('/dashboard');
+
+  await expect(page.locator('.dashboard__title')).toHaveText('रोगी डैशबोर्ड');
+  await expect(page.locator('.service-tile__title').first()).toContainText(
+    'अपॉइंटमेंट बुक करें'
+  );
+  await expect(page.locator('.welcome-banner__title')).toHaveText(
+    'अपनाडॉक में आपका स्वागत है!'
+  );
+
+  await page.goto('/ai-assistant');
+  const greeting = page.locator('.ai-message--assistant .ai-bubble__text').first();
+  await expect(greeting).toContainText('नमस्ते');
+  expect(await greeting.textContent()).not.toContain('Hello');
+  await expect(page.locator('.ai-bubble__time').first()).not.toContainText(/[A-Za-z]/);
+
+  let chatRequest = null;
+  await page.route('**/api/chat', async (route) => {
+    chatRequest = route.request().postDataJSON();
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ response: 'यह हिंदी में उत्तर है।' }),
+    });
+  });
+
+  await page.fill('[data-chat-input]', 'सिरदर्द हो रहा है');
+  await page.click('[data-chat-send]');
+  await expect.poll(() => chatRequest?.language).toBe('hi');
+  await expect(page.locator('.ai-message--assistant .ai-bubble__text')).toHaveCount(2);
+  await expect(
+    page.locator('.ai-message--assistant .ai-bubble__text').last()
+  ).toHaveText('यह हिंदी में उत्तर है।');
+
+  await page.locator('.site-nav__desktop [data-dropdown-trigger]').first().click();
+  await page.locator('[data-language-option="en"]:visible').click();
+
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('.ai-message--assistant .ai-bubble__text')).toHaveCount(1);
+  await expect(page.locator('.ai-message--assistant .ai-bubble__text').first()).toContainText(
+    'Hello'
+  );
+  expect(
+    await page.locator('.ai-message--assistant .ai-bubble__text').first().textContent()
+  ).not.toMatch(/[\u0900-\u097F]/);
+});
+
+test('admin pages and filters follow the selected language', async ({ page }) => {
+  await loginAdmin(page);
+  await page.evaluate(() => localStorage.setItem('apnadoc.language', 'hi'));
+  await page.goto('/admin/patients');
+  await page.waitForSelector('.admin-card');
+
+  await expect(page.locator('.admin-patient-heading__title')).toHaveText('रोगी प्रबंधन');
+  await expect(page.locator('[data-admin-search]')).toHaveAttribute(
+    'placeholder',
+    'नाम, ईमेल या फोन नंबर से खोजें...'
+  );
+  await expect(page.locator('.admin-card').first()).toContainText('वर्ष');
+  await expect(page.locator('.admin-card').first()).toContainText('अंतिम यात्रा');
+
+  await page.locator('.site-nav__desktop [data-dropdown-trigger]').first().click();
+  await page.locator('[data-language-option="en"]:visible').click();
+  await expect(page.locator('.admin-patient-heading__title')).toHaveText('Patient Management');
+  await expect(page.locator('[data-admin-search]')).toHaveAttribute(
+    'placeholder',
+    'Search by name, email, or phone number...'
+  );
+});
+
+test('forms, validation, and the date picker follow the selected language', async ({ page }) => {
+  await loginPatient(page);
+  await page.evaluate(() => localStorage.setItem('apnadoc.language', 'hi'));
+  await page.goto('/appointments/book');
+
+  await expect(page.locator('[data-submit-label]')).toHaveText('अपॉइंटमेंट बुक करें');
+  await page.click('[data-datepicker-trigger]');
+  await expect(page.locator('.calendar__caption')).toContainText(/[\u0900-\u097F]/);
+  await expect(page.locator('.calendar__head-cell').first()).toHaveAttribute(
+    'aria-label',
+    'रविवार'
+  );
+  await page.keyboard.press('Escape');
+
+  await page.click('[data-submit]');
+  await expect(page.locator('[data-error-for="department"]')).toHaveText('आवश्यक');
+  await expect(page.locator('[data-error-for="date"]')).toHaveText('कृपया तारीख चुनें');
+  await expect(page.locator('[data-error-for="reason"]')).toHaveText(
+    'कृपया विस्तृत कारण बताएं (कम से कम 10 अक्षर)'
+  );
+});
+
 test('AI chat shows the typing indicator and renders HTML input as text', async ({ page }) => {
   await loginPatient(page);
   await page.goto('/ai-assistant');

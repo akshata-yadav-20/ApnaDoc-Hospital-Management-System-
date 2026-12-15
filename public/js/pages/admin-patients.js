@@ -1,9 +1,9 @@
-import { initI18n } from '../shared/i18n.js';
+import { initI18n, t } from '../shared/i18n.js';
 import { hydrateIcons, icon } from '../shared/icons.js';
 import { $, createEl, clear, onReady, setHidden } from '../shared/dom.js';
 import { apiFetch } from '../shared/api.js';
 import { createSelect } from '../shared/select.js';
-import { formatListDateHi } from '../shared/format.js';
+import { formatListDate } from '../shared/format.js';
 
 function genderIcon(gender) {
   if (gender === 'female') return '👩';
@@ -11,7 +11,7 @@ function genderIcon(gender) {
   return '👤';
 }
 
-function detail(iconName, label, value) {
+function detail(iconName, label, value, options = {}) {
   const wrap = createEl('div', { className: 'admin-detail' });
   wrap.append(
     createEl('span', {
@@ -22,7 +22,11 @@ function detail(iconName, label, value) {
   const body = createEl('div');
   body.append(
     createEl('div', { className: 'admin-detail__label', text: label }),
-    createEl('div', { className: 'admin-detail__meta', text: value })
+    createEl('div', {
+      className: 'admin-detail__meta',
+      text: value,
+      attrs: options.raw ? { 'data-no-i18n': '' } : undefined,
+    })
   );
   wrap.append(body);
   return wrap;
@@ -39,13 +43,13 @@ onReady(() => {
   let patients = [];
 
   const filterSelect = createSelect($('[data-select="status-filter"]'), {
-    placeholder: 'सभी स्थिति',
+    placeholder: 'All Status',
     value: 'all',
-    ariaLabel: 'रोगी स्थिति फ़िल्टर',
+    ariaLabel: 'Filter patients by status',
     options: [
-      { value: 'all', label: 'सभी स्थिति' },
-      { value: 'active', label: 'सक्रिय' },
-      { value: 'inactive', label: 'निष्क्रिय' },
+      { value: 'all', label: 'All Status' },
+      { value: 'active', label: 'Active' },
+      { value: 'inactive', label: 'Inactive' },
     ],
     onChange: () => renderList(),
   });
@@ -73,10 +77,14 @@ onReady(() => {
     const title = createEl('h2', { className: 'admin-card__title admin-patient-title' });
     const textWrap = createEl('div');
     textWrap.append(
-      createEl('div', { className: 'admin-patient-name', text: patient.name }),
+      createEl('div', {
+        className: 'admin-patient-name',
+        text: patient.name,
+        attrs: { 'data-no-i18n': '' },
+      }),
       createEl('div', {
         className: 'admin-patient-sub',
-        text: `${patient.age} वर्ष • ${patient.bloodGroup} रक्त समूह`,
+        text: `${patient.age} ${t('years')} • ${patient.bloodGroup} ${t('blood group')}`,
       })
     );
     title.append(
@@ -93,11 +101,11 @@ onReady(() => {
     contact.append(
       createEl('span', { className: 'admin-patient-contact__item' }, [
         createEl('span', { html: icon('Mail', { size: 4 }) }),
-        createEl('span', { text: patient.email }),
+        createEl('span', { text: patient.email, attrs: { 'data-no-i18n': '' } }),
       ]),
       createEl('span', { className: 'admin-patient-contact__item' }, [
         createEl('span', { html: icon('Phone', { size: 4 }) }),
-        createEl('span', { text: patient.phone }),
+        createEl('span', { text: patient.phone, attrs: { 'data-no-i18n': '' } }),
       ])
     );
 
@@ -108,7 +116,7 @@ onReady(() => {
       className: `badge admin-badge ${
         active ? 'admin-badge--active' : 'admin-badge--inactive'
       }`,
-      text: active ? 'सक्रिय' : 'निष्क्रिय',
+      text: t(active ? 'Active' : 'Inactive'),
     });
 
     top.append(patientInfo, badge);
@@ -117,16 +125,16 @@ onReady(() => {
     const content = createEl('div', { className: 'card__content' });
     const grid = createEl('div', { className: 'admin-detail-grid admin-detail-grid--patients' });
     grid.append(
-      detail('MapPin', 'पता', patient.address),
-      detail('Phone', 'आपातकालीन संपर्क', patient.emergencyContact),
-      detail('Calendar', 'अंतिम यात्रा', formatListDateHi(patient.lastVisit))
+      detail('MapPin', t('Address'), patient.address, { raw: true }),
+      detail('Phone', t('Emergency Contact'), patient.emergencyContact, { raw: true }),
+      detail('Calendar', t('Last Visit'), formatListDate(patient.lastVisit))
     );
 
     const history = createEl('div', { className: 'admin-patient-history' });
     history.append(
       createEl('p', {
         className: 'admin-patient-history__label',
-        text: 'चिकित्सा इतिहास:',
+        text: t('Medical History:'),
       })
     );
     const historyList = createEl('div', {
@@ -136,7 +144,7 @@ onReady(() => {
       historyList.append(
         createEl('span', {
           className: 'badge badge--outline admin-history-chip',
-          text: condition,
+          text: t(condition),
         })
       );
     });
@@ -147,7 +155,7 @@ onReady(() => {
       history,
       createEl('div', {
         className: 'admin-patient-registered',
-        text: `पंजीकरण तिथि: ${formatListDateHi(patient.registrationDate)}`,
+        text: `${t('Registration Date:')} ${formatListDate(patient.registrationDate)}`,
       })
     );
 
@@ -173,6 +181,10 @@ onReady(() => {
   }
 
   search.addEventListener('input', renderList);
+
+  window.addEventListener('apnadoc:languagechange', () => {
+    if (patients.length) renderList();
+  });
 
   apiFetch('/api/admin/patients')
     .then((data) => {

@@ -1,3 +1,5 @@
+import { getLanguage } from './i18n.js';
+
 export const MONTH_NAMES = [
   'January',
   'February',
@@ -13,7 +15,51 @@ export const MONTH_NAMES = [
   'December',
 ];
 
+export const MONTH_NAMES_HI = [
+  'जनवरी',
+  'फ़रवरी',
+  'मार्च',
+  'अप्रैल',
+  'मई',
+  'जून',
+  'जुलाई',
+  'अगस्त',
+  'सितंबर',
+  'अक्टूबर',
+  'नवंबर',
+  'दिसंबर',
+];
+
 export const WEEKDAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+export const WEEKDAY_LABELS_HI = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+
+export const WEEKDAY_NAMES = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
+
+export const WEEKDAY_NAMES_HI = [
+  'रविवार',
+  'सोमवार',
+  'मंगलवार',
+  'बुधवार',
+  'गुरुवार',
+  'शुक्रवार',
+  'शनिवार',
+];
+
+export function getWeekdayLabels(language = getLanguage()) {
+  return language === 'hi' ? WEEKDAY_LABELS_HI : WEEKDAY_LABELS;
+}
+
+export function getWeekdayNames(language = getLanguage()) {
+  return language === 'hi' ? WEEKDAY_NAMES_HI : WEEKDAY_NAMES;
+}
 
 export function startOfDay(date) {
   const result = new Date(date);
@@ -69,31 +115,50 @@ export function addMonths(date, amount) {
   return result;
 }
 
-export function formatPPP(date) {
+export function formatPPP(date, language = getLanguage()) {
   if (!date) return '';
   const day = date.getDate();
+  const year = date.getFullYear();
+  if (language === 'hi') {
+    return `${day} ${MONTH_NAMES_HI[date.getMonth()]} ${year}`;
+  }
   const remainder = day % 100;
   const suffix =
     remainder >= 11 && remainder <= 13
       ? 'th'
       : { 1: 'st', 2: 'nd', 3: 'rd' }[day % 10] || 'th';
-  return `${MONTH_NAMES[date.getMonth()]} ${day}${suffix}, ${date.getFullYear()}`;
+  return `${MONTH_NAMES[date.getMonth()]} ${day}${suffix}, ${year}`;
 }
 
-export function formatMonthYear(date) {
-  return `${MONTH_NAMES[date.getMonth()]} ${date.getFullYear()}`;
+export function formatMonthYear(date, language = getLanguage()) {
+  const months = language === 'hi' ? MONTH_NAMES_HI : MONTH_NAMES;
+  return `${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
-export function formatListDate(value) {
-  return new Date(value).toLocaleDateString();
+export function formatListDate(value, language = getLanguage()) {
+  const locale = language === 'hi' ? 'hi-IN' : 'en-IN';
+  return new Date(value).toLocaleDateString(locale);
 }
 
 export function formatListDateHi(value) {
-  return new Date(value).toLocaleDateString('hi-IN');
+  return formatListDate(value, 'hi');
+}
+
+export function formatTime(date = new Date(), language = getLanguage()) {
+  if (language === 'hi') {
+    return date.toLocaleTimeString('hi-IN', {
+      hour: 'numeric',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true,
+      dayPeriod: 'short',
+    });
+  }
+  return date.toLocaleTimeString('en-IN');
 }
 
 export function formatTimeHi(date = new Date()) {
-  return date.toLocaleTimeString('hi-IN');
+  return formatTime(date, 'hi');
 }
 
 export function formatTimeHHMM(date) {

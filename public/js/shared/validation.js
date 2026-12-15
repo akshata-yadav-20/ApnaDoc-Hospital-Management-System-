@@ -1,4 +1,9 @@
-import { MESSAGES } from './messages.js';
+import { getLanguage } from './i18n.js';
+import { getMessages } from './messages.js';
+
+function message(key) {
+  return getMessages(getLanguage())[key];
+}
 
 export function isEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value).trim());
@@ -14,66 +19,66 @@ export function minChars(value, length) {
 
 export function validateLogin(values) {
   const errors = {};
-  if (!isEmail(values.email)) errors.email = MESSAGES.invalidEmail;
-  if (!minChars(values.password, 6)) errors.password = MESSAGES.passwordMin;
+  if (!isEmail(values.email)) errors.email = message('invalidEmail');
+  if (!minChars(values.password, 6)) errors.password = message('passwordMin');
   return errors;
 }
 
 export function validateRegister(values) {
   const errors = {};
-  if (!minChars(values.name, 2)) errors.name = MESSAGES.nameMin;
-  if (!isEmail(values.email)) errors.email = MESSAGES.invalidEmail;
-  if (!minChars(values.phone, 10)) errors.phone = MESSAGES.phoneMin;
-  if (!minChars(values.password, 6)) errors.password = MESSAGES.passwordMin;
+  if (!minChars(values.name, 2)) errors.name = message('nameMin');
+  if (!isEmail(values.email)) errors.email = message('invalidEmail');
+  if (!minChars(values.phone, 10)) errors.phone = message('phoneMin');
+  if (!minChars(values.password, 6)) errors.password = message('passwordMin');
   if (String(values.password) !== String(values.confirmPassword)) {
-    errors.confirmPassword = MESSAGES.passwordsMismatch;
+    errors.confirmPassword = message('passwordsMismatch');
   }
   return errors;
 }
 
 export function validateAdminLogin(values) {
   const errors = {};
-  if (!isFilled(values.passcode)) errors.passcode = MESSAGES.passcodeRequired;
+  if (!isFilled(values.passcode)) errors.passcode = message('passcodeRequired');
   return errors;
 }
 
 export function validateAppointment(values) {
   const errors = {};
-  if (values.department === undefined) errors.department = MESSAGES.required;
-  else if (!isFilled(values.department)) errors.department = MESSAGES.departmentRequired;
-  if (values.doctor === undefined) errors.doctor = MESSAGES.required;
-  else if (!isFilled(values.doctor)) errors.doctor = MESSAGES.doctorRequired;
-  if (!values.date) errors.date = MESSAGES.dateRequired;
-  if (values.time === undefined) errors.time = MESSAGES.required;
-  else if (!isFilled(values.time)) errors.time = MESSAGES.timeRequired;
-  if (!minChars(values.reason, 10)) errors.reason = MESSAGES.appointmentReasonMin;
+  if (values.department === undefined) errors.department = message('required');
+  else if (!isFilled(values.department)) errors.department = message('departmentRequired');
+  if (values.doctor === undefined) errors.doctor = message('required');
+  else if (!isFilled(values.doctor)) errors.doctor = message('doctorRequired');
+  if (!values.date) errors.date = message('dateRequired');
+  if (values.time === undefined) errors.time = message('required');
+  else if (!isFilled(values.time)) errors.time = message('timeRequired');
+  if (!minChars(values.reason, 10)) errors.reason = message('appointmentReasonMin');
   return errors;
 }
 
 export function validateBedBooking(values) {
   const errors = {};
-  if (values.bedType === undefined) errors.bedType = MESSAGES.required;
-  else if (!isFilled(values.bedType)) errors.bedType = MESSAGES.bedTypeRequired;
-  if (values.ward === undefined) errors.ward = MESSAGES.required;
-  else if (!isFilled(values.ward)) errors.ward = MESSAGES.wardRequired;
-  if (!values.admissionDate) errors.admissionDate = MESSAGES.admissionDateRequired;
-  if (!minChars(values.reason, 10)) errors.reason = MESSAGES.bedReasonMin;
+  if (values.bedType === undefined) errors.bedType = message('required');
+  else if (!isFilled(values.bedType)) errors.bedType = message('bedTypeRequired');
+  if (values.ward === undefined) errors.ward = message('required');
+  else if (!isFilled(values.ward)) errors.ward = message('wardRequired');
+  if (!values.admissionDate) errors.admissionDate = message('admissionDateRequired');
+  if (!minChars(values.reason, 10)) errors.reason = message('bedReasonMin');
   if (!minChars(values.emergencyContact, 10)) {
-    errors.emergencyContact = MESSAGES.emergencyContactRequired;
+    errors.emergencyContact = message('emergencyContactRequired');
   }
   if (!minChars(values.medicalHistory, 5)) {
-    errors.medicalHistory = MESSAGES.medicalHistoryMin;
+    errors.medicalHistory = message('medicalHistoryMin');
   }
   return errors;
 }
 
 export function validateContact(values) {
   const errors = {};
-  if (!minChars(values.name, 2)) errors.name = MESSAGES.nameMin;
-  if (!isEmail(values.email)) errors.email = MESSAGES.invalidEmail;
-  if (!minChars(values.phone, 10)) errors.phone = MESSAGES.phoneMin;
-  if (!isFilled(values.subject)) errors.subject = MESSAGES.subjectRequired;
-  if (!minChars(values.message, 10)) errors.message = MESSAGES.messageMin;
+  if (!minChars(values.name, 2)) errors.name = message('nameMin');
+  if (!isEmail(values.email)) errors.email = message('invalidEmail');
+  if (!minChars(values.phone, 10)) errors.phone = message('phoneMin');
+  if (!isFilled(values.subject)) errors.subject = message('subjectRequired');
+  if (!minChars(values.message, 10)) errors.message = message('messageMin');
   return errors;
 }
 

@@ -21,7 +21,7 @@ router.post(
       });
     }
 
-    const reply = await getChatResponse(parsed.data.message);
+    const reply = await getChatResponse(parsed.data.message, parsed.data.language);
     return response.json({ response: reply });
   })
 );

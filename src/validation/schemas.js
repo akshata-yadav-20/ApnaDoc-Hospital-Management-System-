@@ -96,6 +96,7 @@ export const chatSchema = z.object({
     .string({ required_error: 'Message is required' })
     .trim()
     .min(1, 'Message is required'),
+  language: z.enum(['en', 'hi']).optional().default('en'),
 });
 
 export function fieldErrorsFromZod(error) {

@@ -1,8 +1,9 @@
-import { initI18n } from '../shared/i18n.js';
+import { initI18n, t } from '../shared/i18n.js';
 import { hydrateIcons, icon } from '../shared/icons.js';
 import { $, createEl, clear, onReady, setHidden } from '../shared/dom.js';
 import { apiFetch } from '../shared/api.js';
 import { createSelect } from '../shared/select.js';
+import { formatListDate } from '../shared/format.js';
 
 const STATUS = {
   pending: { label: 'Pending', badge: 'admin-badge--yellow', icon: 'Clock3' },
@@ -26,7 +27,7 @@ function statusBadge(status) {
   });
   badge.append(
     createEl('span', { html: icon(config.icon, { size: 4 }) }),
-    createEl('span', { text: config.label })
+    createEl('span', { text: t(config.label) })
   );
   return badge;
 }
@@ -39,7 +40,13 @@ function detail(iconName, lines) {
   });
   const body = createEl('div');
   lines.forEach((line) => {
-    body.append(createEl('div', { className: line.className, text: line.text }));
+    body.append(
+      createEl('div', {
+        className: line.className,
+        text: line.text,
+        attrs: line.attrs,
+      })
+    );
   });
   wrap.append(iconWrap, body);
   return wrap;
@@ -53,7 +60,7 @@ function actionButton(label, iconName, className, onClick) {
   if (iconName) {
     button.append(createEl('span', { html: icon(iconName, { size: 4 }) }));
   }
-  button.append(createEl('span', { text: label }));
+  button.append(createEl('span', { text: t(label) }));
   button.addEventListener('click', () => onClick(button));
   return button;
 }
@@ -131,19 +138,21 @@ onReady(() => {
     const title = createEl('h2', { className: 'card__title admin-card__title' });
     title.append(
       createEl('span', { html: icon('User', { size: 5 }) }),
-      createEl('span', { text: booking.patientName })
+      createEl('span', { text: booking.patientName, attrs: { 'data-no-i18n': '' } })
     );
     if (booking.bedNumber) {
       title.append(
         createEl('span', {
           className: 'badge badge--outline admin-bed-number',
-          text: `Bed ${booking.bedNumber}`,
+          text: `${t('Bed')} ${booking.bedNumber}`,
+          attrs: { 'data-no-i18n': '' },
         })
       );
     }
     const meta = createEl('p', {
       className: 'card__description admin-card__meta',
       text: `${booking.patientEmail} • ${booking.patientPhone}`,
+      attrs: { 'data-no-i18n': '' },
     });
     patient.append(title, meta);
     top.append(patient, statusBadge(booking.status));
@@ -155,15 +164,15 @@ onReady(() => {
       detail('Bed', [
         {
           className: 'admin-detail__label',
-          text: BED_TYPE_LABELS[booking.bedType] || booking.bedType,
+          text: t(BED_TYPE_LABELS[booking.bedType] || booking.bedType),
         },
-        { className: 'admin-detail__meta', text: booking.ward },
+        { className: 'admin-detail__meta', text: t(booking.ward) },
       ]),
       detail('Calendar', [
-        { className: 'admin-detail__label', text: 'Admission' },
+        { className: 'admin-detail__label', text: t('Admission') },
         {
           className: 'admin-detail__meta',
-          text: new Date(booking.admissionDate).toLocaleDateString(),
+          text: formatListDate(new Date(booking.admissionDate)),
         },
       ])
     );
@@ -171,10 +180,10 @@ onReady(() => {
     if (booking.dischargeDate) {
       grid.append(
         detail('Calendar', [
-          { className: 'admin-detail__label', text: 'Discharge' },
+          { className: 'admin-detail__label', text: t('Discharge') },
           {
             className: 'admin-detail__meta',
-            text: new Date(booking.dischargeDate).toLocaleDateString(),
+            text: formatListDate(new Date(booking.dischargeDate)),
           },
         ])
       );
@@ -183,21 +192,24 @@ onReady(() => {
     grid.append(
       createEl('div', {
         className: 'admin-detail__text',
-        text: `Emergency: ${booking.emergencyContact}`,
+        text: `${t('Emergency:')} ${booking.emergencyContact}`,
       })
     );
 
     const reason = createEl('div', { className: 'admin-reason' });
     const reasonText = createEl('p', { className: 'admin-reason__text' });
     reasonText.append(
-      createEl('strong', { text: 'Reason: ' }),
-      document.createTextNode(booking.reason)
+      createEl('strong', { text: `${t('Reason:')} ` }),
+      createEl('span', {
+        text: booking.reason,
+        attrs: { 'data-no-i18n': '' },
+      })
     );
     reason.append(
       reasonText,
       createEl('p', {
         className: 'admin-reason__booked',
-        text: `Booked: ${new Date(booking.createdAt).toLocaleDateString()}`,
+        text: `${t('Booked:')} ${formatListDate(new Date(booking.createdAt))}`,
       })
     );
 
@@ -266,6 +278,10 @@ onReady(() => {
   }
 
   search.addEventListener('input', renderList);
+
+  window.addEventListener('apnadoc:languagechange', () => {
+    if (bookings.length) renderList();
+  });
 
   apiFetch('/api/admin/bed-bookings')
     .then((data) => {
