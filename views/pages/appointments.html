@@ -1,0 +1,37 @@
+<div class="appointments-page">
+  <div class="appointments-shell">
+    <div class="appointments-heading">
+      <a href="/dashboard" class="btn btn--outline appointments-back">
+        <span data-icon="ArrowLeft" data-size="4" data-icon-class="mr-2"></span>
+        Back to Dashboard
+      </a>
+      <div class="appointments-heading__row">
+        <div>
+          <h1 class="appointments-title">My Appointments</h1>
+          <p class="appointments-subtitle">View and manage your scheduled appointments</p>
+        </div>
+        <a href="/appointments/book" class="btn btn--default">
+          <span data-icon="Plus" data-size="4" data-icon-class="mr-2"></span>
+          Book New Appointment
+        </a>
+      </div>
+    </div>
+
+    <div data-appointments-loading>
+      <div class="spinner-center">
+        <div class="spinner" role="status" aria-label="Loading appointments"></div>
+      </div>
+    </div>
+
+    <div class="appointments-list" data-appointments-list hidden></div>
+
+    <div class="card" data-appointments-empty hidden>
+      <div class="card__content appointments-empty">
+        <span data-icon="Calendar" data-size="12" data-icon-class="text-gray-400"></span>
+        <h3 class="appointments-empty__title">No appointments yet</h3>
+        <p class="appointments-empty__text">You haven't booked any appointments yet.</p>
+        <a href="/appointments/book" class="btn btn--default">Book Your First Appointment</a>
+      </div>
+    </div>
+  </div>
+</div>

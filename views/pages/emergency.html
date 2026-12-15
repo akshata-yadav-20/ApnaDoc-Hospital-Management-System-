@@ -1,0 +1,148 @@
+<div class="emergency-page">
+  <div class="emergency-shell">
+    <div class="emergency-heading">
+      <a href="/dashboard" class="btn btn--outline emergency-back">
+        <span data-icon="ArrowLeft" data-size="4" data-icon-class="mr-2"></span>
+        Back to Dashboard
+      </a>
+      <div class="emergency-intro">
+        <div class="emergency-intro__icon">
+          <span data-icon="AlertTriangle" data-size="8"></span>
+        </div>
+        <h1 class="emergency-title">Emergency Services</h1>
+        <p class="emergency-subtitle">Find the nearest emergency medical services</p>
+      </div>
+    </div>
+
+    <div class="card emergency-alert">
+      <div class="card__content emergency-alert__content">
+        <div class="emergency-alert__row">
+          <span data-icon="AlertTriangle" data-size="5"></span>
+          <div>
+            <p class="emergency-alert__title">For life-threatening emergencies, call 911 immediately</p>
+            <p class="emergency-alert__text">This service helps you find nearby medical facilities for urgent but non-life-threatening situations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card emergency-location" data-location-error hidden>
+      <div class="card__content emergency-location__content">
+        <div class="emergency-location__row">
+          <span data-icon="MapPin" data-size="5"></span>
+          <p data-location-error-text></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="emergency-list" data-emergency-list>
+      <article class="card emergency-card" data-service="hospital-main">
+        <div class="card__header">
+          <div class="emergency-card__top">
+            <div>
+              <h2 class="card__title emergency-card__title">
+                <span data-icon="MapPin" data-size="5" data-icon-class="text-red-600"></span>
+                ApnaDoc Main Hospital
+              </h2>
+              <p class="card__description emergency-card__address">123 Medical Center Dr, Healthcare City, HC 12345</p>
+            </div>
+            <span class="badge emergency-badge" data-distance-badge hidden></span>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="emergency-card__actions">
+            <button type="button" class="btn emergency-call" data-call="+1-555-0123">
+              <span data-icon="Phone" data-size="4" data-icon-class="mr-2"></span>
+              Call +1-555-0123
+            </button>
+            <button type="button" class="btn btn--outline emergency-directions" data-directions="40.7128,-74.006">
+              <span data-icon="Navigation" data-size="4" data-icon-class="mr-2"></span>
+              Get Directions
+            </button>
+          </div>
+          <div class="emergency-card__time" data-distance-time hidden>
+            <span data-icon="Clock" data-size="4"></span>
+            <span data-drive-time></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card emergency-card" data-service="emergency-center">
+        <div class="card__header">
+          <div class="emergency-card__top">
+            <div>
+              <h2 class="card__title emergency-card__title">
+                <span data-icon="MapPin" data-size="5" data-icon-class="text-red-600"></span>
+                Emergency Medical Center
+              </h2>
+              <p class="card__description emergency-card__address">456 Emergency Ave, Healthcare City, HC 12346</p>
+            </div>
+            <span class="badge emergency-badge" data-distance-badge hidden></span>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="emergency-card__actions">
+            <button type="button" class="btn emergency-call" data-call="+1-555-0911">
+              <span data-icon="Phone" data-size="4" data-icon-class="mr-2"></span>
+              Call +1-555-0911
+            </button>
+            <button type="button" class="btn btn--outline emergency-directions" data-directions="40.7589,-73.9851">
+              <span data-icon="Navigation" data-size="4" data-icon-class="mr-2"></span>
+              Get Directions
+            </button>
+          </div>
+          <div class="emergency-card__time" data-distance-time hidden>
+            <span data-icon="Clock" data-size="4"></span>
+            <span data-drive-time></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card emergency-card" data-service="urgent-care">
+        <div class="card__header">
+          <div class="emergency-card__top">
+            <div>
+              <h2 class="card__title emergency-card__title">
+                <span data-icon="MapPin" data-size="5" data-icon-class="text-red-600"></span>
+                24/7 Urgent Care
+              </h2>
+              <p class="card__description emergency-card__address">789 Urgent Care Blvd, Healthcare City, HC 12347</p>
+            </div>
+            <span class="badge emergency-badge" data-distance-badge hidden></span>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="emergency-card__actions">
+            <button type="button" class="btn emergency-call" data-call="+1-555-0247">
+              <span data-icon="Phone" data-size="4" data-icon-class="mr-2"></span>
+              Call +1-555-0247
+            </button>
+            <button type="button" class="btn btn--outline emergency-directions" data-directions="40.7505,-73.9934">
+              <span data-icon="Navigation" data-size="4" data-icon-class="mr-2"></span>
+              Get Directions
+            </button>
+          </div>
+          <div class="emergency-card__time" data-distance-time hidden>
+            <span data-icon="Clock" data-size="4"></span>
+            <span data-drive-time></span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="card emergency-tips">
+      <div class="card__header">
+        <h2 class="card__title emergency-tips__title">Emergency Preparedness Tips</h2>
+      </div>
+      <div class="card__content">
+        <ul class="emergency-tips__list">
+          <li>• Keep important medical information and emergency contacts easily accessible</li>
+          <li>• Know the location of the nearest hospital or urgent care center</li>
+          <li>• Have a basic first aid kit at home and in your car</li>
+          <li>• Learn basic CPR and first aid techniques</li>
+          <li>• Keep a list of current medications and allergies</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

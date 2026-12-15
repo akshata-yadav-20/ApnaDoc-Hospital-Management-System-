@@ -1,4 +1,5 @@
 export const MESSAGES = {
+  required: 'Required',
   invalidEmail: 'Invalid email address',
   passwordMin: 'Password must be at least 6 characters',
   nameMin: 'Name must be at least 2 characters',

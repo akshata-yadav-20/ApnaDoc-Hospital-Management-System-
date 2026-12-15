@@ -1,0 +1,143 @@
+/* Booking forms */
+
+.book-page {
+  min-height: 100vh;
+  background-color: var(--color-gray-50);
+  padding: 1.5rem;
+}
+
+.book-shell {
+  max-width: var(--container-2xl);
+  margin-inline: auto;
+}
+
+.book-heading {
+  margin-bottom: 1.5rem;
+}
+
+.book-back {
+  margin-bottom: 1rem;
+}
+
+.book-title {
+  font-size: var(--text-3xl);
+  line-height: var(--text-3xl--line-height);
+  font-weight: 700;
+  color: var(--color-gray-900);
+  margin-bottom: 0.5rem;
+}
+
+.book-subtitle {
+  color: var(--color-gray-600);
+}
+
+.book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.book-hint {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  color: var(--color-gray-600);
+}
+
+.form-error {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  color: var(--color-red-600);
+}
+
+.form-error--box {
+  padding: 0.75rem;
+  background-color: var(--color-red-50);
+  border: 1px solid var(--color-red-200);
+  border-radius: var(--radius-md);
+}
+
+.textarea--tall {
+  min-height: 6.25rem;
+}
+
+.book-submit {
+  width: 100%;
+}
+
+.book-success {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: var(--color-gray-50);
+}
+
+.book-success__card {
+  width: 100%;
+  max-width: 28rem;
+}
+
+.book-success__header {
+  text-align: center;
+  align-items: center;
+}
+
+.book-success__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-green-100);
+  color: var(--color-green-600);
+  margin-bottom: 1rem;
+}
+
+.book-success__title {
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  color: var(--color-green-600);
+}
+
+.book-success__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.book-success__actions .btn {
+  width: 100%;
+}
+
+/* Selects and date pickers in forms */
+.select__trigger,
+.datepicker__trigger {
+  width: 100%;
+}
+
+.select__trigger:focus-visible,
+.datepicker__trigger:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--color-background),
+    0 0 0 4px var(--color-ring);
+}
+
+.datepicker__trigger {
+  justify-content: flex-start;
+  text-align: left;
+  font-weight: 400;
+  gap: 0.5rem;
+}
+
+.datepicker__value.is-placeholder {
+  color: var(--color-muted-foreground);
+}

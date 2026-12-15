@@ -60,6 +60,10 @@ export function isBeforeDay(left, right) {
   return startOfDay(left).getTime() < startOfDay(right).getTime();
 }
 
+export function isTodayOrBefore(date) {
+  return startOfDay(date).getTime() <= todayStart().getTime();
+}
+
 export function addMonths(date, amount) {
   const result = new Date(date.getFullYear(), date.getMonth() + amount, 1);
   return result;
@@ -67,11 +71,13 @@ export function addMonths(date, amount) {
 
 export function formatPPP(date) {
   if (!date) return '';
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  }).format(date);
+  const day = date.getDate();
+  const remainder = day % 100;
+  const suffix =
+    remainder >= 11 && remainder <= 13
+      ? 'th'
+      : { 1: 'st', 2: 'nd', 3: 'rd' }[day % 10] || 'th';
+  return `${MONTH_NAMES[date.getMonth()]} ${day}${suffix}, ${date.getFullYear()}`;
 }
 
 export function formatMonthYear(date) {

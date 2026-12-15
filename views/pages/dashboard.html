@@ -1,0 +1,314 @@
+{{#if admin}}
+<div class="dashboard dashboard--admin">
+  <div class="dashboard__inner">
+    <div class="dashboard__header">
+      <div class="dashboard__identity">
+        <div class="dashboard__avatar dashboard__avatar--admin">
+          <span data-icon="Shield" data-size="6"></span>
+        </div>
+        <div>
+          <h1 class="dashboard__title">Admin Dashboard</h1>
+          <p class="dashboard__subtitle">Welcome back, {{USER_NAME}}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-stats">
+      <div class="card admin-stat admin-stat--blue">
+        <div class="admin-stat__header">
+          <h2 class="admin-stat__label">Total Appointments</h2>
+          <span data-icon="Calendar" data-size="4"></span>
+        </div>
+        <div class="admin-stat__content">
+          <div class="admin-stat__value admin-stat__value--blue">156</div>
+          <p class="admin-stat__trend admin-stat__trend--blue">
+            <span data-icon="TrendingUp" data-size="3"></span>
+            +12% from last month
+          </p>
+        </div>
+      </div>
+
+      <div class="card admin-stat admin-stat--green">
+        <div class="admin-stat__header">
+          <h2 class="admin-stat__label">Bed Occupancy</h2>
+          <span data-icon="Bed" data-size="4"></span>
+        </div>
+        <div class="admin-stat__content">
+          <div class="admin-stat__value admin-stat__value--green">42/60</div>
+          <p class="admin-stat__trend admin-stat__trend--green">70% occupancy rate</p>
+        </div>
+      </div>
+
+      <div class="card admin-stat admin-stat--purple">
+        <div class="admin-stat__header">
+          <h2 class="admin-stat__label">Active Patients</h2>
+          <span data-icon="Users" data-size="4"></span>
+        </div>
+        <div class="admin-stat__content">
+          <div class="admin-stat__value admin-stat__value--purple">1,247</div>
+          <p class="admin-stat__trend admin-stat__trend--purple">
+            <span data-icon="TrendingUp" data-size="3"></span>
+            +8% from last month
+          </p>
+        </div>
+      </div>
+
+      <div class="card admin-stat admin-stat--orange">
+        <div class="admin-stat__header">
+          <h2 class="admin-stat__label">AI Consultations</h2>
+          <span data-icon="Bot" data-size="4"></span>
+        </div>
+        <div class="admin-stat__content">
+          <div class="admin-stat__value admin-stat__value--orange">892</div>
+          <p class="admin-stat__trend admin-stat__trend--orange">
+            <span data-icon="TrendingUp" data-size="3"></span>
+            +23% from last month
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="card admin-quick">
+        <div class="card__header">
+          <h2 class="card__title admin-card-title">
+            <span data-icon="Activity" data-size="5" data-icon-class="text-blue-600"></span>
+            Quick Actions
+          </h2>
+          <p class="card__description">Manage hospital operations efficiently</p>
+        </div>
+        <div class="card__content admin-quick__actions">
+          <a href="/admin/appointments" class="btn btn--blue btn--lg admin-quick__button">
+            <span data-icon="Calendar" data-size="5" data-icon-class="mr-2"></span>
+            Manage Appointments (24 pending)
+          </a>
+          <a href="/admin/beds" class="btn btn--green btn--lg admin-quick__button">
+            <span data-icon="Bed" data-size="5" data-icon-class="mr-2"></span>
+            Manage Bed Bookings (8 pending)
+          </a>
+          <a href="/admin/patients" class="btn btn--purple btn--lg admin-quick__button">
+            <span data-icon="Users" data-size="5" data-icon-class="mr-2"></span>
+            Patient Management
+          </a>
+        </div>
+      </div>
+
+      <div class="card admin-activity">
+        <div class="card__header">
+          <h2 class="card__title admin-card-title">
+            <span data-icon="Clock" data-size="5" data-icon-class="text-gray-600"></span>
+            Recent Activity
+          </h2>
+          <p class="card__description">Latest system updates and notifications</p>
+        </div>
+        <div class="card__content">
+          <div class="activity-list">
+            <div class="activity activity--green">
+              <span class="activity__dot"></span>
+              <div class="activity__body">
+                <p class="activity__title">New appointment booked</p>
+                <p class="activity__meta">राज कुमार शर्मा - Cardiology - 2 min ago</p>
+              </div>
+            </div>
+            <div class="activity activity--blue">
+              <span class="activity__dot"></span>
+              <div class="activity__body">
+                <p class="activity__title">Bed booking confirmed</p>
+                <p class="activity__meta">प्रिया देवी - Private Room - 5 min ago</p>
+              </div>
+            </div>
+            <div class="activity activity--purple">
+              <span class="activity__dot"></span>
+              <div class="activity__body">
+                <p class="activity__title">AI consultation completed</p>
+                <p class="activity__meta">अमित पटेल - Fever symptoms - 8 min ago</p>
+              </div>
+            </div>
+            <div class="activity activity--orange">
+              <span class="activity__dot"></span>
+              <div class="activity__body">
+                <p class="activity__title">Emergency service used</p>
+                <p class="activity__meta">सुनीता रानी - Location: Mumbai - 12 min ago</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{else}}
+<div class="dashboard dashboard--patient">
+  <div class="dashboard__inner">
+    <div class="dashboard__header">
+      <div class="dashboard__identity">
+        <div class="dashboard__avatar dashboard__avatar--patient">
+          <span data-icon="Heart" data-size="6"></span>
+        </div>
+        <div>
+          <h1 class="dashboard__title">रोगी डैशबोर्ड</h1>
+          <p class="dashboard__subtitle">नमस्ते, {{USER_NAME}} - आपका स्वास्थ्य, हमारी प्राथमिकता</p>
+        </div>
+      </div>
+
+      <div class="welcome-banner">
+        <span data-icon="Heart" data-size="6" data-icon-class="text-orange-600"></span>
+        <div>
+          <h3 class="welcome-banner__title">स्वागत है अपनाडॉक में! Welcome to ApnaDoc!</h3>
+          <p class="welcome-banner__text">आपकी स्वास्थ्य यात्रा में हमारा साथ / Your health journey partner</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-grid">
+      <div class="card service-tile service-tile--orange">
+        <div class="card__header">
+          <h2 class="service-tile__title">
+            <div class="service-tile__icon">
+              <span data-icon="Calendar" data-size="5"></span>
+            </div>
+            <div>
+              <div>अपॉइंटमेंट बुक करें</div>
+              <div class="service-tile__subtitle">Book Appointment</div>
+            </div>
+          </h2>
+          <p class="card__description">विशेषज्ञ डॉक्टरों के साथ अपॉइंटमेंट बुक करें</p>
+        </div>
+        <div class="card__content">
+          <a href="/appointments/book" class="btn service-tile__action service-tile__action--orange">
+            अभी बुक करें / Book Now
+          </a>
+        </div>
+      </div>
+
+      <div class="card service-tile service-tile--green">
+        <div class="card__header">
+          <h2 class="service-tile__title">
+            <div class="service-tile__icon">
+              <span data-icon="Bed" data-size="5"></span>
+            </div>
+            <div>
+              <div>बेड बुक करें</div>
+              <div class="service-tile__subtitle">Book Hospital Bed</div>
+            </div>
+          </h2>
+          <p class="card__description">अस्पताल में भर्ती के लिए बेड आरक्षित करें</p>
+        </div>
+        <div class="card__content">
+          <a href="/beds/book" class="btn service-tile__action service-tile__action--green">
+            बेड बुक करें / Book Bed
+          </a>
+        </div>
+      </div>
+
+      <div class="card service-tile service-tile--purple">
+        <div class="card__header">
+          <h2 class="service-tile__title">
+            <div class="service-tile__icon">
+              <span data-icon="Bot" data-size="5"></span>
+            </div>
+            <div>
+              <div>AI स्वास्थ्य सहायक</div>
+              <div class="service-tile__subtitle">AI Health Assistant</div>
+            </div>
+          </h2>
+          <p class="card__description">24/7 स्वास्थ्य सलाह और घरेलू उपचार</p>
+        </div>
+        <div class="card__content">
+          <a href="/ai-assistant" class="btn service-tile__action service-tile__action--purple">
+            अभी चैट करें / Chat Now
+          </a>
+        </div>
+      </div>
+
+      <div class="card service-tile service-tile--red">
+        <div class="card__header">
+          <h2 class="service-tile__title">
+            <div class="service-tile__icon">
+              <span data-icon="MapPin" data-size="5"></span>
+            </div>
+            <div>
+              <div>आपातकालीन सेवाएं</div>
+              <div class="service-tile__subtitle">Emergency Services</div>
+            </div>
+          </h2>
+          <p class="card__description">निकटतम आपातकालीन चिकित्सा सेवाएं खोजें</p>
+        </div>
+        <div class="card__content">
+          <a href="/emergency" class="btn service-tile__action service-tile__action--red">
+            आपातकाल / Emergency
+          </a>
+        </div>
+      </div>
+
+      <div class="card service-tile service-tile--blue">
+        <div class="card__header">
+          <h2 class="service-tile__title">
+            <div class="service-tile__icon">
+              <span data-icon="Clock" data-size="5"></span>
+            </div>
+            <div>
+              <div>मेरी अपॉइंटमेंट्स</div>
+              <div class="service-tile__subtitle">My Appointments</div>
+            </div>
+          </h2>
+          <p class="card__description">अपनी अपॉइंटमेंट्स देखें और प्रबंधित करें</p>
+        </div>
+        <div class="card__content">
+          <a href="/appointments" class="btn service-tile__action service-tile__action--blue">
+            सभी देखें / View All
+          </a>
+        </div>
+      </div>
+
+      <div class="card service-tile service-tile--teal">
+        <div class="card__header">
+          <h2 class="service-tile__title">
+            <div class="service-tile__icon">
+              <span data-icon="Phone" data-size="5"></span>
+            </div>
+            <div>
+              <div>सहायता संपर्क</div>
+              <div class="service-tile__subtitle">Contact Support</div>
+            </div>
+          </h2>
+          <p class="card__description">हमारी सहायता टीम से मदद प्राप्त करें</p>
+        </div>
+        <div class="card__content">
+          <a href="/contact" class="btn service-tile__action service-tile__action--teal">
+            संपर्क करें / Contact Us
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card health-tip">
+      <div class="card__header">
+        <h2 class="card__title health-tip__title">
+          <span data-icon="Heart" data-size="5"></span>
+          आज का स्वास्थ्य सुझाव / Today's Health Tip
+        </h2>
+      </div>
+      <div class="card__content">
+        <div class="health-tip__grid">
+          <div class="health-tip__item health-tip__item--orange">
+            <div class="health-tip__emoji">🧘‍♀️</div>
+            <h4 class="health-tip__name">योग और ध्यान</h4>
+            <p class="health-tip__text">Daily yoga keeps you healthy</p>
+          </div>
+          <div class="health-tip__item health-tip__item--green">
+            <div class="health-tip__emoji">🥗</div>
+            <h4 class="health-tip__name">संतुलित आहार</h4>
+            <p class="health-tip__text">Eat fresh fruits and vegetables</p>
+          </div>
+          <div class="health-tip__item health-tip__item--blue">
+            <div class="health-tip__emoji">💧</div>
+            <h4 class="health-tip__name">पानी पिएं</h4>
+            <p class="health-tip__text">Drink 8-10 glasses of water daily</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{/if}}

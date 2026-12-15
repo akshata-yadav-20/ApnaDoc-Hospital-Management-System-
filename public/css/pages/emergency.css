@@ -1,0 +1,186 @@
+/* Emergency services */
+
+.emergency-page {
+  min-height: 100vh;
+  background-color: var(--color-red-50);
+  padding: 1.5rem;
+}
+
+.emergency-shell {
+  max-width: var(--container-4xl);
+  margin-inline: auto;
+}
+
+.emergency-heading {
+  margin-bottom: 1.5rem;
+}
+
+.emergency-back {
+  margin-bottom: 1rem;
+}
+
+.emergency-intro {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.emergency-intro__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-red-100);
+  color: var(--color-red-600);
+  margin-inline: auto;
+  margin-bottom: 1rem;
+}
+
+.emergency-title {
+  font-size: var(--text-3xl);
+  line-height: var(--text-3xl--line-height);
+  font-weight: 700;
+  color: var(--color-red-900);
+  margin-bottom: 0.5rem;
+}
+
+.emergency-subtitle {
+  color: var(--color-red-700);
+}
+
+.emergency-alert {
+  border-color: var(--color-red-200);
+  background-color: var(--color-red-50);
+  margin-bottom: 1.5rem;
+}
+
+.emergency-alert__content,
+.emergency-location__content {
+  padding-top: 1.5rem;
+}
+
+.emergency-alert__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--color-red-800);
+}
+
+.emergency-alert__title {
+  font-weight: 600;
+}
+
+.emergency-alert__text {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+.emergency-location {
+  border-color: var(--color-yellow-200);
+  background-color: var(--color-yellow-50);
+  margin-bottom: 1.5rem;
+}
+
+.emergency-location__row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-yellow-800);
+}
+
+.emergency-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.emergency-card {
+  transition: box-shadow var(--duration-normal) ease;
+}
+
+.emergency-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.emergency-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.emergency-card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-2xl);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.emergency-card__address {
+  margin-top: 0.25rem;
+}
+
+.emergency-badge {
+  border-color: var(--color-border);
+  background-color: var(--color-blue-50);
+  color: var(--color-blue-700);
+  flex-shrink: 0;
+}
+
+.emergency-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.emergency-call {
+  flex: 1;
+  background-color: var(--color-red-600);
+  color: #fff;
+}
+
+.emergency-call:hover {
+  background-color: var(--color-red-700);
+}
+
+.emergency-directions {
+  flex: 1;
+}
+
+.emergency-card__time {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  color: var(--color-gray-600);
+}
+
+.emergency-tips {
+  margin-top: 2rem;
+  border-color: var(--color-blue-200);
+  background-color: var(--color-blue-50);
+}
+
+.emergency-tips__title {
+  color: var(--color-blue-900);
+}
+
+.emergency-tips__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  color: var(--color-blue-800);
+}
+
+@media (min-width: 640px) {
+  .emergency-card__actions {
+    flex-direction: row;
+  }
+}

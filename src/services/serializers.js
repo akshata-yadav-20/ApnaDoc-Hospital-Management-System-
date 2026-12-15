@@ -101,7 +101,7 @@ export function generatePatientBedNumber() {
 
 export function generateAssignedBedNumber(bedType) {
   const prefix = bedType === 'icu' ? 'ICU' : bedType === 'private' ? 'P' : 'G';
-  const suffix = Math.floor(Math.random() * 99 + 1)
+  const suffix = Math.floor(Math.random() * 100 + 1)
     .toString()
     .padStart(2, '0');
   return `${prefix}-${suffix}`;

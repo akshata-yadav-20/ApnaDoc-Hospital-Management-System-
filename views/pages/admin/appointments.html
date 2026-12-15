@@ -1,0 +1,92 @@
+<div class="admin-page">
+  <div class="admin-shell">
+    <div class="admin-heading">
+      <a href="/dashboard" class="btn btn--outline admin-back">
+        <span data-icon="ArrowLeft" data-size="4" data-icon-class="mr-2"></span>
+        Back to Dashboard
+      </a>
+      <h1 class="admin-title">Manage Appointments</h1>
+      <p class="admin-subtitle">View and manage all patient appointments</p>
+    </div>
+
+    <div class="admin-stats admin-stats--five">
+      <div class="card">
+        <div class="card__content card__content--p-4">
+          <div class="admin-stat__value admin-stat__value--gray" data-stat="total">0</div>
+          <div class="admin-stat__label">Total</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__content card__content--p-4">
+          <div class="admin-stat__value admin-stat__value--yellow" data-stat="pending">0</div>
+          <div class="admin-stat__label">Pending</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__content card__content--p-4">
+          <div class="admin-stat__value admin-stat__value--green" data-stat="confirmed">0</div>
+          <div class="admin-stat__label">Confirmed</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__content card__content--p-4">
+          <div class="admin-stat__value admin-stat__value--blue" data-stat="completed">0</div>
+          <div class="admin-stat__label">Completed</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__content card__content--p-4">
+          <div class="admin-stat__value admin-stat__value--red" data-stat="cancelled">0</div>
+          <div class="admin-stat__label">Cancelled</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card admin-filters">
+      <div class="card__content card__content--p-4">
+        <div class="admin-filters__row">
+          <div class="admin-filters__search">
+            <div class="input-wrap">
+              <span data-icon="Search" data-size="4"></span>
+              <input
+                type="search"
+                class="input input--pl-10"
+                placeholder="Search by patient name, doctor, or department..."
+                aria-label="Search appointments"
+                data-admin-search
+              >
+            </div>
+          </div>
+          <div class="admin-filters__select">
+            <div class="select" data-select="status-filter" data-label="Filter appointments by status">
+              <button
+                type="button"
+                class="input select__trigger select__trigger--filter"
+                data-select-trigger
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span data-icon="Filter" data-size="4" data-icon-class="mr-2"></span>
+                <span class="select__value" data-select-value>All Status</span>
+                <span class="select__chevron" data-icon="ChevronDown" data-size="4"></span>
+              </button>
+              <div class="select__popup" data-select-popup hidden>
+                <ul class="select__list" role="listbox" data-select-list></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-list" data-admin-list></div>
+
+    <div class="card admin-empty" data-admin-empty hidden>
+      <div class="card__content admin-empty__content">
+        <span data-icon="Calendar" data-size="12" data-icon-class="text-gray-400"></span>
+        <h3 class="admin-empty__title">No appointments found</h3>
+        <p class="admin-empty__text">No appointments match your current filters.</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -78,12 +78,11 @@ export function createSelect(element, config = {}) {
       }
       content.append(text);
 
+      item.append(check, content);
       if (option.price !== undefined && option.price !== null) {
-        const spread = createEl('span', { className: 'select-option__spread' });
-        spread.append(content, createEl('span', { className: 'select-option__price', text: option.price }));
-        item.append(spread);
-      } else {
-        item.append(content);
+        item.append(
+          createEl('span', { className: 'select-option__price', text: option.price })
+        );
       }
 
       list.append(item);
@@ -94,8 +93,42 @@ export function createSelect(element, config = {}) {
     const option = selectedOption();
     const valueEl = trigger.querySelector('[data-select-value]');
     if (!valueEl) return;
-    valueEl.textContent = option ? option.label : placeholder;
     valueEl.classList.toggle('is-placeholder', !option);
+    valueEl.classList.toggle('select__value--selected', Boolean(option));
+    if (!option) {
+      valueEl.textContent = placeholder;
+    } else {
+      const content = createEl('span', { className: 'select-trigger__content' });
+      if (option.icon) {
+        content.append(
+          createEl('span', {
+            className: 'select-trigger__icon',
+            html: icon(option.icon, { size: 4 }),
+          })
+        );
+      }
+      const text = createEl('span', { className: 'select-trigger__text' });
+      text.append(
+        createEl('span', {
+          className: `select-trigger__label${
+            option.description ? ' select-trigger__label--strong' : ''
+          }`,
+          text: option.label,
+        })
+      );
+      if (option.description) {
+        text.append(
+          createEl('span', { className: 'select-trigger__meta', text: option.description })
+        );
+      }
+      content.append(text);
+      if (option.price !== undefined && option.price !== null) {
+        content.append(
+          createEl('span', { className: 'select-trigger__price', text: option.price })
+        );
+      }
+      valueEl.replaceChildren(content);
+    }
     trigger.setAttribute('aria-expanded', String(open));
     trigger.setAttribute('aria-disabled', String(isDisabled));
     trigger.disabled = isDisabled;
@@ -139,7 +172,7 @@ export function createSelect(element, config = {}) {
     trigger.removeAttribute('aria-activedescendant');
     list.querySelectorAll('.is-active').forEach((item) => item.classList.remove('is-active'));
     updateTrigger();
-    if (focus) trigger.focus();
+    if (focus) trigger.focus({ preventScroll: true });
   };
 
   const select = (nextValue, { silent = false, fromUser = false } = {}) => {

@@ -20,7 +20,6 @@ const PAGES = [
     view: 'dashboard',
     access: 'user',
     styles: ['/css/pages/dashboard.css'],
-    scripts: ['/js/pages/dashboard.js'],
   },
   {
     path: '/appointments',

@@ -21,7 +21,7 @@ router.get(
   '/appointments',
   asyncHandler(async (request, response) => {
     const [rows] = await pool.query(
-      'SELECT * FROM appointments ORDER BY created_at DESC, id DESC'
+      'SELECT * FROM appointments ORDER BY id ASC'
     );
     return response.json({ appointments: rows.map(serializeAppointment) });
   })
@@ -31,7 +31,7 @@ router.get(
   '/bed-bookings',
   asyncHandler(async (request, response) => {
     const [rows] = await pool.query(
-      'SELECT * FROM bed_bookings ORDER BY created_at DESC, id DESC'
+      'SELECT * FROM bed_bookings ORDER BY id ASC'
     );
     return response.json({ bookings: rows.map(serializeBedBooking) });
   })

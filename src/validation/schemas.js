@@ -49,15 +49,11 @@ export const adminLoginSchema = z.object({
 
 export const appointmentSchema = z.object({
   department: z
-    .string({ required_error: MESSAGES.departmentRequired })
+    .string({ required_error: MESSAGES.required })
     .min(1, MESSAGES.departmentRequired),
-  doctor: z
-    .string({ required_error: MESSAGES.doctorRequired })
-    .min(1, MESSAGES.doctorRequired),
+  doctor: z.string({ required_error: MESSAGES.required }).min(1, MESSAGES.doctorRequired),
   date: dateOnly(MESSAGES.dateRequired),
-  time: z
-    .string({ required_error: MESSAGES.timeRequired })
-    .min(1, MESSAGES.timeRequired),
+  time: z.string({ required_error: MESSAGES.required }).min(1, MESSAGES.timeRequired),
   reason: z
     .string({ required_error: MESSAGES.appointmentReasonMin })
     .trim()
@@ -65,12 +61,8 @@ export const appointmentSchema = z.object({
 });
 
 export const bedBookingSchema = z.object({
-  bedType: z
-    .string({ required_error: MESSAGES.bedTypeRequired })
-    .min(1, MESSAGES.bedTypeRequired),
-  ward: z
-    .string({ required_error: MESSAGES.wardRequired })
-    .min(1, MESSAGES.wardRequired),
+  bedType: z.string({ required_error: MESSAGES.required }).min(1, MESSAGES.bedTypeRequired),
+  ward: z.string({ required_error: MESSAGES.required }).min(1, MESSAGES.wardRequired),
   admissionDate: dateOnly(MESSAGES.admissionDateRequired),
   dischargeDate: dateOnly(MESSAGES.dischargeBeforeAdmission).nullable().optional(),
   emergencyContact: z

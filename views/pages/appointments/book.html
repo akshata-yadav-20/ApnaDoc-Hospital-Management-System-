@@ -1,0 +1,137 @@
+<div class="book-page" data-book-panel>
+  <div class="book-shell">
+    <div class="book-heading">
+      <a href="/dashboard" class="btn btn--outline book-back">
+        <span data-icon="ArrowLeft" data-size="4" data-icon-class="mr-2"></span>
+        Back to Dashboard
+      </a>
+      <h1 class="book-title">Book Appointment</h1>
+      <p class="book-subtitle">Schedule your appointment with our specialists</p>
+    </div>
+
+    <div class="card">
+      <div class="card__header">
+        <h2 class="card__title">Appointment Details</h2>
+        <p class="card__description">
+          Please fill in all the required information to book your appointment
+        </p>
+      </div>
+      <div class="card__content">
+        <form class="book-form" data-appointment-form novalidate>
+          <div class="form-field">
+            <label class="label">Department</label>
+            <div class="select" data-select="department">
+              <button
+                type="button"
+                class="input select__trigger"
+                data-select-trigger
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span class="select__value is-placeholder" data-select-value>Select a department</span>
+                <span class="select__chevron" data-icon="ChevronDown" data-size="4"></span>
+              </button>
+              <div class="select__popup" data-select-popup hidden>
+                <ul class="select__list" role="listbox" data-select-list></ul>
+              </div>
+            </div>
+            <p class="form-error" data-error-for="department" hidden></p>
+          </div>
+
+          <div class="form-field" data-doctor-field hidden>
+            <label class="label">Doctor</label>
+            <div class="select" data-select="doctor">
+              <button
+                type="button"
+                class="input select__trigger"
+                data-select-trigger
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span class="select__value is-placeholder" data-select-value>Select a doctor</span>
+                <span class="select__chevron" data-icon="ChevronDown" data-size="4"></span>
+              </button>
+              <div class="select__popup" data-select-popup hidden>
+                <ul class="select__list" role="listbox" data-select-list></ul>
+              </div>
+            </div>
+            <p class="form-error" data-error-for="doctor" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="label">Appointment Date</label>
+            <div class="datepicker" data-datepicker>
+              <button
+                type="button"
+                class="btn btn--outline datepicker__trigger"
+                data-datepicker-trigger
+                aria-haspopup="dialog"
+                aria-expanded="false"
+              >
+                <span data-icon="CalendarIcon" data-size="4" data-icon-class="mr-2"></span>
+                <span class="datepicker__value is-placeholder" data-datepicker-value>Pick a date</span>
+              </button>
+              <div class="datepicker__popover" data-datepicker-popover hidden></div>
+            </div>
+            <p class="form-error" data-error-for="date" hidden></p>
+          </div>
+
+          <div class="form-field" data-time-field hidden>
+            <label class="label">Appointment Time</label>
+            <div class="select" data-select="time">
+              <button
+                type="button"
+                class="input select__trigger"
+                data-select-trigger
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span class="select__value is-placeholder" data-select-value>Select a time slot</span>
+                <span class="select__chevron" data-icon="ChevronDown" data-size="4"></span>
+              </button>
+              <div class="select__popup" data-select-popup hidden>
+                <ul class="select__list" role="listbox" data-select-list></ul>
+              </div>
+            </div>
+            <p class="form-error" data-error-for="time" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="label" for="reason">Reason for Visit</label>
+            <textarea
+              id="reason"
+              name="reason"
+              class="textarea textarea--tall"
+              placeholder="Please describe your symptoms or reason for the appointment..."
+            ></textarea>
+            <p class="form-error" data-error-for="reason" hidden></p>
+          </div>
+
+          <p class="form-error form-error--box" data-form-error hidden></p>
+
+          <button type="submit" class="btn btn--default book-submit" data-submit>
+            <span data-submit-label>Book Appointment</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="book-success" data-book-success hidden>
+  <div class="card book-success__card">
+    <div class="card__header book-success__header">
+      <div class="book-success__icon">
+        <span data-icon="CalendarIcon" data-size="8"></span>
+      </div>
+      <h2 class="card__title book-success__title">Appointment Booked!</h2>
+      <p class="card__description">
+        Your appointment has been successfully scheduled. You'll receive an SMS confirmation shortly.
+      </p>
+    </div>
+    <div class="card__content book-success__actions">
+      <a href="/appointments" class="btn btn--default">View My Appointments</a>
+      <a href="/dashboard" class="btn btn--outline">Back to Dashboard</a>
+    </div>
+  </div>
+</div>

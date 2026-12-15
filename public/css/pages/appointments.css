@@ -1,0 +1,140 @@
+/* Appointments list */
+
+.appointments-page {
+  min-height: 100vh;
+  background-color: var(--color-gray-50);
+  padding: 1.5rem;
+}
+
+.appointments-shell {
+  max-width: var(--container-4xl);
+  margin-inline: auto;
+}
+
+.appointments-heading {
+  margin-bottom: 1.5rem;
+}
+
+.appointments-back {
+  margin-bottom: 1rem;
+}
+
+.appointments-heading__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.appointments-title {
+  font-size: var(--text-3xl);
+  line-height: var(--text-3xl--line-height);
+  font-weight: 700;
+  color: var(--color-gray-900);
+  margin-bottom: 0.5rem;
+}
+
+.appointments-subtitle {
+  color: var(--color-gray-600);
+}
+
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.appointment-card {
+  transition: box-shadow var(--duration-normal) ease;
+}
+
+.appointment-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.appointment-card__header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.appointment-card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.appointment-card__title .icon {
+  color: var(--color-blue-600);
+}
+
+.appointment-card__doctor {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  color: var(--color-muted-foreground);
+}
+
+.appointment-card__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.appointment-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+.appointment-card__meta .icon {
+  color: var(--color-gray-500);
+}
+
+.appointment-card__reason {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  color: var(--color-gray-600);
+}
+
+.appointment-card__actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.appointments-empty {
+  text-align: center;
+  padding-block: 3rem;
+}
+
+.appointments-empty__title {
+  font-size: var(--text-lg);
+  line-height: var(--text-lg--line-height);
+  font-weight: 600;
+  color: var(--color-gray-900);
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.appointments-empty__text {
+  color: var(--color-gray-600);
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .appointment-card__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

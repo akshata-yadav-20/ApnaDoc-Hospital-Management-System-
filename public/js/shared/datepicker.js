@@ -86,12 +86,19 @@ export function createDatePicker(element, config = {}) {
       'Friday',
       'Saturday',
     ][index];
+    const span = createEl('span', {
+      text: label,
+      attrs: { 'aria-hidden': 'true' },
+    });
     headRow.append(
-      createEl('th', {
-        className: 'calendar__head-cell',
-        attrs: { scope: 'col', abbr: fullDay, 'aria-label': fullDay },
-        children: [createEl('span', { text: label, attrs: { 'aria-hidden': 'true' } })],
-      })
+      createEl(
+        'th',
+        {
+          className: 'calendar__head-cell',
+          attrs: { scope: 'col', abbr: fullDay, 'aria-label': fullDay },
+        },
+        [span]
+      )
     );
   });
   thead.append(headRow);
@@ -257,7 +264,7 @@ export function createDatePicker(element, config = {}) {
     popover.classList.remove('is-open');
     setHidden(popover, true);
     updateTrigger();
-    if (focus) trigger.focus();
+    if (focus) trigger.focus({ preventScroll: true });
   };
 
   trigger.addEventListener('click', () => {

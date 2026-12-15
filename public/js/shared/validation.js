@@ -39,18 +39,23 @@ export function validateAdminLogin(values) {
 
 export function validateAppointment(values) {
   const errors = {};
-  if (!isFilled(values.department)) errors.department = MESSAGES.departmentRequired;
-  if (!isFilled(values.doctor)) errors.doctor = MESSAGES.doctorRequired;
+  if (values.department === undefined) errors.department = MESSAGES.required;
+  else if (!isFilled(values.department)) errors.department = MESSAGES.departmentRequired;
+  if (values.doctor === undefined) errors.doctor = MESSAGES.required;
+  else if (!isFilled(values.doctor)) errors.doctor = MESSAGES.doctorRequired;
   if (!values.date) errors.date = MESSAGES.dateRequired;
-  if (!isFilled(values.time)) errors.time = MESSAGES.timeRequired;
+  if (values.time === undefined) errors.time = MESSAGES.required;
+  else if (!isFilled(values.time)) errors.time = MESSAGES.timeRequired;
   if (!minChars(values.reason, 10)) errors.reason = MESSAGES.appointmentReasonMin;
   return errors;
 }
 
 export function validateBedBooking(values) {
   const errors = {};
-  if (!isFilled(values.bedType)) errors.bedType = MESSAGES.bedTypeRequired;
-  if (!isFilled(values.ward)) errors.ward = MESSAGES.wardRequired;
+  if (values.bedType === undefined) errors.bedType = MESSAGES.required;
+  else if (!isFilled(values.bedType)) errors.bedType = MESSAGES.bedTypeRequired;
+  if (values.ward === undefined) errors.ward = MESSAGES.required;
+  else if (!isFilled(values.ward)) errors.ward = MESSAGES.wardRequired;
   if (!values.admissionDate) errors.admissionDate = MESSAGES.admissionDateRequired;
   if (!minChars(values.reason, 10)) errors.reason = MESSAGES.bedReasonMin;
   if (!minChars(values.emergencyContact, 10)) {

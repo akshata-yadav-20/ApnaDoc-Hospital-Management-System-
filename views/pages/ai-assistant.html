@@ -1,0 +1,104 @@
+<div class="ai-page">
+  <div class="ai-shell">
+    <div class="ai-heading">
+      <a href="/dashboard" class="btn btn--outline ai-back">
+        <span data-icon="ArrowLeft" data-size="4" data-icon-class="mr-2"></span>
+        Back to Dashboard
+      </a>
+      <h1 class="ai-title">AI Health Assistant</h1>
+      <p class="ai-subtitle">
+        Get basic health advice and home remedy suggestions. Remember, this is not a substitute for professional medical care.
+      </p>
+    </div>
+
+    <div class="ai-stack">
+      <section class="card ai-quick">
+        <div class="card__header ai-quick__header">
+          <h2 class="ai-quick__title">
+            <span data-icon="Stethoscope" data-size="5"></span>
+            त्वरित प्रश्न / Quick Questions
+          </h2>
+        </div>
+        <div class="card__content">
+          <div class="ai-quick__grid">
+            <button type="button" class="btn btn--outline btn--sm ai-question" data-quick-question="मुझे बुखार है, घरेलू उपाय बताएं">
+              <span class="ai-question__text">
+                <span class="ai-question__hindi">बुखार के लिए घरेलू उपाय</span>
+                <span class="ai-question__english">Home remedies for fever</span>
+              </span>
+            </button>
+            <button type="button" class="btn btn--outline btn--sm ai-question" data-quick-question="सिरदर्द हो रहा है, क्या करूं?">
+              <span class="ai-question__text">
+                <span class="ai-question__hindi">सिरदर्द का इलाज</span>
+                <span class="ai-question__english">Headache treatment</span>
+              </span>
+            </button>
+            <button type="button" class="btn btn--outline btn--sm ai-question" data-quick-question="खांसी और जुकाम है, उपाय बताएं">
+              <span class="ai-question__text">
+                <span class="ai-question__hindi">खांसी और जुकाम</span>
+                <span class="ai-question__english">Cough and cold</span>
+              </span>
+            </button>
+            <button type="button" class="btn btn--outline btn--sm ai-question" data-quick-question="पेट में दर्द हो रहा है">
+              <span class="ai-question__text">
+                <span class="ai-question__hindi">पेट दर्द का इलाज</span>
+                <span class="ai-question__english">Stomach pain relief</span>
+              </span>
+            </button>
+            <button type="button" class="btn btn--outline btn--sm ai-question" data-quick-question="एसिडिटी हो रही है, क्या करूं?">
+              <span class="ai-question__text">
+                <span class="ai-question__hindi">एसिडिटी की समस्या</span>
+                <span class="ai-question__english">Acidity problem</span>
+              </span>
+            </button>
+            <button type="button" class="btn btn--outline btn--sm ai-question" data-quick-question="खाना पचने में समस्या हो रही है">
+              <span class="ai-question__text">
+                <span class="ai-question__hindi">अपच का इलाज</span>
+                <span class="ai-question__english">Indigestion treatment</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card ai-chat">
+        <div class="card__header ai-chat__header">
+          <h2 class="ai-chat__title">
+            <span class="ai-chat__title-avatar">
+              <span data-icon="Heart" data-size="5"></span>
+            </span>
+            डॉ. अपनाडॉक - AI स्वास्थ्य सहायक
+          </h2>
+          <div class="ai-chat__notice">
+            <span data-icon="AlertTriangle" data-size="4"></span>
+            यह पेशेवर चिकित्सा सलाह का विकल्प नहीं है / Not a substitute for professional medical advice
+          </div>
+        </div>
+
+        <div class="card__content ai-chat__body">
+          <div class="ai-chat__scroll" data-chat-scroll>
+            <div class="ai-chat__messages" data-chat-messages></div>
+          </div>
+
+          <div class="ai-chat__composer">
+            <div class="ai-chat__composer-row">
+              <input
+                type="text"
+                class="input ai-chat__input"
+                placeholder="अपने लक्षणों का वर्णन करें... / Describe your symptoms..."
+                data-chat-input
+                autocomplete="off"
+              >
+              <button type="button" class="btn ai-chat__send" data-chat-send aria-label="Send message">
+                <span data-icon="Send" data-size="4"></span>
+              </button>
+            </div>
+            <p class="ai-chat__hint">
+              आपातकाल में Emergency Services का उपयोग करें / Use Emergency Services for emergencies
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

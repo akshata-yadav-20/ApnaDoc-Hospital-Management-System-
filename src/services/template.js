@@ -106,6 +106,7 @@ export function renderPage({ view, content = '', user = null, title, styles = []
   const data = {
     user: Boolean(user),
     guest: !user,
+    admin: user?.role === 'admin',
     USER_NAME: user?.name || '',
     ROLE_ICON: user?.role === 'admin' ? 'Shield' : 'User',
   };

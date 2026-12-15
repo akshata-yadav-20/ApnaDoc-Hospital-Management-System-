@@ -1,0 +1,162 @@
+<div class="book-page" data-bed-panel>
+  <div class="book-shell">
+    <div class="book-heading">
+      <a href="/dashboard" class="btn btn--outline book-back">
+        <span data-icon="ArrowLeft" data-size="4" data-icon-class="mr-2"></span>
+        Back to Dashboard
+      </a>
+      <h1 class="book-title">Book Hospital Bed</h1>
+      <p class="book-subtitle">Reserve a bed for hospital admission</p>
+    </div>
+
+    <div class="card">
+      <div class="card__header">
+        <h2 class="card__title">Bed Booking Details</h2>
+        <p class="card__description">
+          Please provide all required information for bed reservation
+        </p>
+      </div>
+      <div class="card__content">
+        <form class="book-form" data-bed-form novalidate>
+          <div class="form-field">
+            <label class="label">Bed Type</label>
+            <div class="select" data-select="bedType">
+              <button
+                type="button"
+                class="input select__trigger"
+                data-select-trigger
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span class="select__value is-placeholder" data-select-value>Select bed type</span>
+                <span class="select__chevron" data-icon="ChevronDown" data-size="4"></span>
+              </button>
+              <div class="select__popup" data-select-popup hidden>
+                <ul class="select__list" role="listbox" data-select-list></ul>
+              </div>
+            </div>
+            <p class="book-hint" data-bed-cost hidden></p>
+            <p class="form-error" data-error-for="bedType" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="label">Ward</label>
+            <div class="select" data-select="ward">
+              <button
+                type="button"
+                class="input select__trigger"
+                data-select-trigger
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span class="select__value is-placeholder" data-select-value>Select ward</span>
+                <span class="select__chevron" data-icon="ChevronDown" data-size="4"></span>
+              </button>
+              <div class="select__popup" data-select-popup hidden>
+                <ul class="select__list" role="listbox" data-select-list></ul>
+              </div>
+            </div>
+            <p class="form-error" data-error-for="ward" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="label">Admission Date</label>
+            <div class="datepicker" data-datepicker="admission">
+              <button
+                type="button"
+                class="btn btn--outline datepicker__trigger"
+                data-datepicker-trigger
+                aria-haspopup="dialog"
+                aria-expanded="false"
+              >
+                <span data-icon="CalendarIcon" data-size="4" data-icon-class="mr-2"></span>
+                <span class="datepicker__value is-placeholder" data-datepicker-value>Pick admission date</span>
+              </button>
+              <div class="datepicker__popover" data-datepicker-popover hidden></div>
+            </div>
+            <p class="form-error" data-error-for="admissionDate" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="label">Expected Discharge Date (Optional)</label>
+            <div class="datepicker" data-datepicker="discharge">
+              <button
+                type="button"
+                class="btn btn--outline datepicker__trigger"
+                data-datepicker-trigger
+                aria-haspopup="dialog"
+                aria-expanded="false"
+              >
+                <span data-icon="CalendarIcon" data-size="4" data-icon-class="mr-2"></span>
+                <span class="datepicker__value is-placeholder" data-datepicker-value>Pick discharge date (optional)</span>
+              </button>
+              <div class="datepicker__popover" data-datepicker-popover hidden></div>
+            </div>
+            <p class="form-error" data-error-for="dischargeDate" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="label" for="emergencyContact">Emergency Contact Number</label>
+            <div class="input-wrap">
+              <span data-icon="Phone" data-size="4"></span>
+              <input
+                id="emergencyContact"
+                name="emergencyContact"
+                type="tel"
+                class="input input--pl-10"
+                placeholder="Enter emergency contact number"
+                autocomplete="tel"
+              >
+            </div>
+            <p class="form-error" data-error-for="emergencyContact" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="label" for="bed-reason">Reason for Admission</label>
+            <textarea
+              id="bed-reason"
+              name="reason"
+              class="textarea textarea--tall"
+              placeholder="Please describe the reason for hospital admission..."
+            ></textarea>
+            <p class="form-error" data-error-for="reason" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="label" for="medicalHistory">Brief Medical History</label>
+            <textarea
+              id="medicalHistory"
+              name="medicalHistory"
+              class="textarea textarea--tall"
+              placeholder="Please provide relevant medical history, allergies, current medications..."
+            ></textarea>
+            <p class="form-error" data-error-for="medicalHistory" hidden></p>
+          </div>
+
+          <p class="form-error form-error--box" data-form-error hidden></p>
+
+          <button type="submit" class="btn btn--default book-submit" data-submit>
+            <span data-submit-label>Book Bed</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="book-success" data-bed-success hidden>
+  <div class="card book-success__card">
+    <div class="card__header book-success__header">
+      <div class="book-success__icon">
+        <span data-icon="Bed" data-size="8"></span>
+      </div>
+      <h2 class="card__title book-success__title">Bed Booked!</h2>
+      <p class="card__description">
+        Your bed has been successfully reserved. You'll receive an SMS confirmation with bed details shortly.
+      </p>
+    </div>
+    <div class="card__content book-success__actions">
+      <a href="/dashboard" class="btn btn--default">Back to Dashboard</a>
+    </div>
+  </div>
+</div>

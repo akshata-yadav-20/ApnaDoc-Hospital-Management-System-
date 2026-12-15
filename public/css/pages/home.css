@@ -706,7 +706,7 @@
 
 .cta__button--outline {
   border: 2px solid #fff;
-  background-color: transparent;
+  background-color: #fff;
   color: #fff;
 }
 
@@ -733,6 +733,7 @@
 
   .hero__title {
     font-size: var(--text-5xl);
+    line-height: 1;
   }
 
   .hero__actions,
@@ -746,6 +747,7 @@
 
   .services__title {
     font-size: var(--text-4xl);
+    line-height: 2.5rem;
   }
 
   .stats {
@@ -754,6 +756,7 @@
 
   .stats__title {
     font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
   }
 
   .stats__grid {
@@ -762,6 +765,7 @@
 
   .cta__title {
     font-size: var(--text-4xl);
+    line-height: 2.5rem;
   }
 }
 
@@ -808,5 +812,6 @@
 
   .cta__title {
     font-size: var(--text-5xl);
+    line-height: 1;
   }
 }

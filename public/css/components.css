@@ -132,7 +132,7 @@
   line-height: var(--text-sm--line-height);
   font-weight: 500;
   height: 2.5rem;
-  padding: 0 1rem;
+  padding: 0.5rem 1rem;
   transition:
     color var(--duration-fast) ease,
     background-color var(--duration-fast) ease,
@@ -288,7 +288,7 @@
 .label {
   display: block;
   font-size: var(--text-sm);
-  line-height: 1;
+  line-height: 1.5rem;
   font-weight: 500;
 }
 
@@ -736,6 +736,51 @@
   color: var(--color-muted-foreground);
 }
 
+.select__value--selected {
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+.select-trigger__content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.select-trigger__icon {
+  display: flex;
+}
+
+.select-trigger__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.select-trigger__label {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.select-trigger__label--strong {
+  font-weight: 500;
+}
+
+.select-trigger__meta,
+.select-trigger__price {
+  color: var(--color-gray-500);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  white-space: nowrap;
+}
+
+.select-trigger__price {
+  margin-left: 0.5rem;
+}
+
 .select__chevron {
   opacity: 0.5;
 }
@@ -745,7 +790,7 @@
   top: calc(100% + 4px);
   left: 0;
   z-index: 50;
-  width: 100%;
+  width: calc(100% + 2px);
   min-width: 8rem;
   max-height: 24rem;
   overflow-y: auto;
@@ -802,7 +847,6 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  width: 100%;
 }
 
 .select-option__text {
@@ -826,13 +870,6 @@
   color: var(--color-gray-500);
 }
 
-.select-option__spread {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
 /* ------------------------------------------------------------------ */
 /* Date picker & calendar                                              */
 /* ------------------------------------------------------------------ */
@@ -852,7 +889,8 @@
 .datepicker__popover {
   position: absolute;
   top: calc(100% + 4px);
-  left: 0;
+  left: 50%;
+  translate: -50% 0;
   z-index: 50;
   width: auto;
   border-radius: var(--radius-md);
@@ -915,7 +953,7 @@
 .calendar__table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
 }
 
 .calendar__head-row,
@@ -929,13 +967,12 @@
 }
 
 .calendar__head-cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 2.25rem;
-  height: 1.5rem;
+  padding: 1px;
   font-size: 0.8rem;
   font-weight: 400;
+  line-height: 1.2rem;
+  text-align: center;
   color: var(--color-muted-foreground);
   border-radius: var(--radius-md);
 }
@@ -946,6 +983,7 @@
   padding: 0;
   text-align: center;
   font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
   position: relative;
 }
 
@@ -958,6 +996,7 @@
   padding: 0;
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
+  line-height: 1.25rem;
   font-weight: 400;
   background-color: transparent;
   color: inherit;

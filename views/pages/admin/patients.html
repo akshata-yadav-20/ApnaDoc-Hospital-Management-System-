@@ -1,0 +1,102 @@
+<div class="admin-page admin-page--patients">
+  <div class="admin-shell">
+    <div class="admin-heading">
+      <a href="/dashboard" class="btn btn--outline admin-back">
+        <span data-icon="ArrowLeft" data-size="4" data-icon-class="mr-2"></span>
+        डैशबोर्ड पर वापस जाएं
+      </a>
+      <div class="admin-patient-heading">
+        <div class="admin-patient-heading__icon">
+          <span data-icon="Heart" data-size="6"></span>
+        </div>
+        <h1 class="admin-patient-heading__title">रोगी प्रबंधन</h1>
+      </div>
+      <p class="admin-subtitle">सभी पंजीकृत रोगियों को देखें और प्रबंधित करें</p>
+    </div>
+
+    <div class="admin-stats admin-stats--patients">
+      <div class="admin-patient-stat admin-patient-stat--orange">
+        <div class="card__content card__content--p-4">
+          <div class="admin-patient-stat__row">
+            <div>
+              <div class="admin-stat__value" data-stat="total">0</div>
+              <div class="admin-stat__label">कुल रोगी</div>
+            </div>
+            <span class="admin-patient-stat__icon" data-icon="User" data-size="8"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-patient-stat admin-patient-stat--green">
+        <div class="card__content card__content--p-4">
+          <div class="admin-patient-stat__row">
+            <div>
+              <div class="admin-stat__value" data-stat="active">0</div>
+              <div class="admin-stat__label">सक्रिय रोगी</div>
+            </div>
+            <span class="admin-patient-stat__icon" data-icon="Heart" data-size="8"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-patient-stat admin-patient-stat--gray">
+        <div class="card__content card__content--p-4">
+          <div class="admin-patient-stat__row">
+            <div>
+              <div class="admin-stat__value" data-stat="inactive">0</div>
+              <div class="admin-stat__label">निष्क्रिय रोगी</div>
+            </div>
+            <span class="admin-patient-stat__icon" data-icon="User" data-size="8"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card admin-filters">
+      <div class="card__content card__content--p-4">
+        <div class="admin-filters__row">
+          <div class="admin-filters__search">
+            <div class="input-wrap">
+              <span data-icon="Search" data-size="4"></span>
+              <input
+                type="search"
+                class="input input--pl-10 admin-filter-input--orange"
+                placeholder="नाम, ईमेल या फोन नंबर से खोजें..."
+                aria-label="रोगियों को खोजें"
+                data-admin-search
+              >
+            </div>
+          </div>
+          <div class="admin-filters__select">
+            <div class="select" data-select="status-filter" data-label="रोगी स्थिति फ़िल्टर">
+              <button
+                type="button"
+                class="input select__trigger select__trigger--filter admin-filter-select--orange"
+                data-select-trigger
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span data-icon="Filter" data-size="4" data-icon-class="mr-2"></span>
+                <span class="select__value" data-select-value>सभी स्थिति</span>
+                <span class="select__chevron" data-icon="ChevronDown" data-size="4"></span>
+              </button>
+              <div class="select__popup" data-select-popup hidden>
+                <ul class="select__list" role="listbox" data-select-list></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-list" data-admin-list></div>
+
+    <div class="card admin-empty" data-admin-empty hidden>
+      <div class="card__content admin-empty__content">
+        <span data-icon="User" data-size="12" data-icon-class="text-gray-400"></span>
+        <h3 class="admin-empty__title">कोई रोगी नहीं मिला</h3>
+        <p class="admin-empty__text">आपके वर्तमान फिल्टर से कोई रोगी मेल नहीं खाता।</p>
+      </div>
+    </div>
+  </div>
+</div>

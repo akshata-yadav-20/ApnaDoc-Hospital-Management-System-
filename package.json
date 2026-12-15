@@ -14,8 +14,8 @@
     "db:setup": "node src/db/setup.js",
     "db:seed": "node src/db/seed.js",
     "db:reset": "node src/db/reset.js",
-    "test": "node --test tests/unit tests/api",
-    "test:e2e": "playwright test"
+    "test": "npm run db:reset && node --test --test-concurrency=1 tests/unit/validation.test.js tests/api/auth.test.js tests/api/bookings.test.js tests/api/admin.test.js",
+    "test:e2e": "npm run db:reset && playwright test"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
