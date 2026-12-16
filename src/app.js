@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import session from 'express-session';
 import MySQLSessionStore from 'express-mysql-session';
+import mysql from 'mysql2/promise';
 import helmet from 'helmet';
 import { getConnectionOptions, getDatabaseName } from './db/config.js';
 import { createPageRouter } from './routes/pages.js';
@@ -66,14 +67,24 @@ app.use('/fonts', express.static(path.join(ROOT_DIR, 'public/fonts'), staticOpti
 app.use('/icons', express.static(path.join(ROOT_DIR, 'public/icons'), staticOptions));
 
 const connectionOptions = getConnectionOptions({ withDatabase: false });
-const sessionStore = new (MySQLSessionStore(session))({
+// express-mysql-session drops connection options it doesn't whitelist (e.g. ssl),
+// so build the pool ourselves and hand it to the store.
+const sessionPool = mysql.createPool({
   ...connectionOptions,
   database: getDatabaseName(),
-  createDatabaseTable: true,
-  clearExpired: true,
-  checkExpirationInterval: 15 * 60 * 1000,
-  expiration: 7 * 24 * 60 * 60 * 1000,
+  waitForConnections: true,
+  connectionLimit: 5,
+  queueLimit: 0,
 });
+const sessionStore = new (MySQLSessionStore(session))(
+  {
+    createDatabaseTable: true,
+    clearExpired: true,
+    checkExpirationInterval: 15 * 60 * 1000,
+    expiration: 7 * 24 * 60 * 60 * 1000,
+  },
+  sessionPool
+);
 
 app.use(
   session({
