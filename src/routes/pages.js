@@ -16,6 +16,12 @@ const PAGES = [
     scripts: ['/js/pages/auth.js'],
   },
   {
+    path: '/auth/register',
+    view: 'auth-register',
+    styles: ['/css/pages/auth.css'],
+    scripts: ['/js/pages/auth-register.js'],
+  },
+  {
     path: '/dashboard',
     view: 'dashboard',
     access: 'user',

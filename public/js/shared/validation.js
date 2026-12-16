@@ -24,24 +24,6 @@ export function validateLogin(values) {
   return errors;
 }
 
-export function validateRegister(values) {
-  const errors = {};
-  if (!minChars(values.name, 2)) errors.name = message('nameMin');
-  if (!isEmail(values.email)) errors.email = message('invalidEmail');
-  if (!minChars(values.phone, 10)) errors.phone = message('phoneMin');
-  if (!minChars(values.password, 6)) errors.password = message('passwordMin');
-  if (String(values.password) !== String(values.confirmPassword)) {
-    errors.confirmPassword = message('passwordsMismatch');
-  }
-  return errors;
-}
-
-export function validateAdminLogin(values) {
-  const errors = {};
-  if (!isFilled(values.passcode)) errors.passcode = message('passcodeRequired');
-  return errors;
-}
-
 export function validateAppointment(values) {
   const errors = {};
   if (values.department === undefined) errors.department = message('required');

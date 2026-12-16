@@ -424,4 +424,22 @@ export const TEXT_TRANSLATIONS = {
   "Allergies": "एलर्जी",
   "Thyroid": "थायरॉइड",
   "Migraine": "माइग्रेन",
+
+  // Firebase authentication pages
+  "Continue with Google": "Google के साथ जारी रखें",
+  "Forgot password?": "पासवर्ड भूल गए?",
+  "Show password": "पासवर्ड दिखाएं",
+  "Hide password": "पासवर्ड छिपाएं",
+  "Email for reset link": "रीसेट लिंक के लिए ईमेल",
+  "Send reset link": "रीसेट लिंक भेजें",
+  "Resend verification email": "सत्यापन ईमेल दोबारा भेजें",
+  "Please verify your email address before signing in.": "साइन इन करने से पहले कृपया अपना ईमेल सत्यापित करें।",
+  "Don't have an account?": "खाता नहीं है?",
+  "Already have an account?": "पहले से खाता है?",
+  "Sign up": "साइन अप करें",
+  "Check your email": "अपना ईमेल देखें",
+  "Go to Sign In": "साइन इन पर जाएं",
+  "Signing in...": "साइन इन हो रहा है...",
+  "Creating account...": "खाता बनाया जा रहा है...",
+  "Sending...": "भेजा जा रहा है...",
 };

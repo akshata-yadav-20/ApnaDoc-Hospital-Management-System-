@@ -49,6 +49,12 @@ export function initNavigation() {
       event.preventDefault();
       button.disabled = true;
       try {
+        const { signOutFirebase } = await import('./firebase-auth.js');
+        await signOutFirebase();
+      } catch {
+        // Firebase may not be configured; the server session is what matters.
+      }
+      try {
         await fetch('/api/auth/logout', {
           method: 'POST',
           credentials: 'same-origin',

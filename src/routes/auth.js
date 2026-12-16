@@ -1,10 +1,12 @@
 import { Router } from 'express';
+import { randomBytes } from 'node:crypto';
 import bcrypt from 'bcrypt';
 import pool from '../db/pool.js';
 import { asyncHandler } from '../middleware/async-handler.js';
 import { loginLimiter, registerLimiter } from '../middleware/rate-limits.js';
 import { fieldErrorsFromZod, loginSchema, registerSchema, adminLoginSchema } from '../validation/schemas.js';
 import { serializeUser } from '../services/serializers.js';
+import { verifyFirebaseIdToken } from '../services/firebase-token.js';
 
 const router = Router();
 const SALT_ROUNDS = 12;
@@ -108,6 +110,90 @@ router.post(
       return response
         .status(401)
         .json({ error: 'Invalid credentials. Please check the email and password.' });
+    }
+
+    const user = await establishSession(request, row);
+    return response.json({ user });
+  })
+);
+
+router.post(
+  '/firebase',
+  loginLimiter,
+  asyncHandler(async (request, response) => {
+    const idToken = request.body?.idToken;
+    if (typeof idToken !== 'string' || !idToken) {
+      return response.status(400).json({ error: 'Missing sign-in token.' });
+    }
+
+    const projectId = process.env.FIREBASE_PROJECT_ID;
+    if (!projectId) {
+      console.error('FIREBASE_PROJECT_ID is not configured.');
+      return response.status(500).json({ error: 'Sign-in is not configured yet.' });
+    }
+
+    let claims = null;
+    try {
+      claims = await verifyFirebaseIdToken(idToken, projectId);
+    } catch (error) {
+      console.error('Firebase token verification failed:', error.message);
+      return response.status(503).json({ error: 'Sign-in is temporarily unavailable.' });
+    }
+
+    if (!claims) {
+      return response.status(401).json({ error: 'Your sign-in expired. Please try again.' });
+    }
+
+    // Password accounts must verify their email first; provider accounts are
+    // already verified by Google.
+    const provider = claims.firebase?.sign_in_provider;
+    if (provider === 'password' && claims.email_verified !== true) {
+      return response.status(403).json({ error: 'Please verify your email address first.' });
+    }
+
+    const email = String(claims.email || '').toLowerCase();
+    if (!email) {
+      return response.status(400).json({ error: 'This account has no email address.' });
+    }
+    const name = String(claims.name || email.split('@')[0]).slice(0, 120);
+
+    // Verified Firebase emails listed in ADMIN_EMAILS sign in as the admin
+    // account. The identity is proven by Firebase, not by the browser.
+    const adminEmails = String(process.env.ADMIN_EMAILS || '')
+      .split(',')
+      .map((value) => value.trim().toLowerCase())
+      .filter(Boolean);
+    if (adminEmails.includes(email)) {
+      const [adminRows] = await pool.query(
+        "SELECT * FROM users WHERE role = 'admin' ORDER BY id ASC LIMIT 1"
+      );
+      const adminRow = adminRows[0];
+      if (adminRow) {
+        const adminUser = await establishSession(request, adminRow);
+        return response.json({ user: adminUser });
+      }
+    }
+
+    const [existingRows] = await pool.query('SELECT * FROM users WHERE email = ? LIMIT 1', [email]);
+    let row = existingRows[0];
+
+    // Never let a Firebase account take over the admin account.
+    if (row && row.role !== 'patient') {
+      return response.status(403).json({ error: 'This account cannot sign in here.' });
+    }
+
+    if (!row) {
+      // Firebase owns the credentials; this hash is of a random secret nobody
+      // knows, so the legacy password login cannot be used for this account.
+      const unusablePassword = randomBytes(32).toString('hex');
+      const passwordHash = await bcrypt.hash(unusablePassword, SALT_ROUNDS);
+      const [result] = await pool.query(
+        `INSERT INTO users (name, email, phone, password_hash, role)
+         VALUES (?, ?, '', ?, 'patient')`,
+        [name, email, passwordHash]
+      );
+      const [createdRows] = await pool.query('SELECT * FROM users WHERE id = ?', [result.insertId]);
+      row = createdRows[0];
     }
 
     const user = await establishSession(request, row);

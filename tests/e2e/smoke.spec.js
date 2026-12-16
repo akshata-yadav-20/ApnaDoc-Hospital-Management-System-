@@ -4,20 +4,22 @@ import { expect, test } from '@playwright/test';
 
 const ADMIN_PASSCODE = process.env.ADMIN_PASSCODE || '123456';
 
+// The auth page now uses Firebase for patients, so browser tests sign in
+// through the API and reuse the session cookie in the browser context.
 async function loginPatient(page) {
-  await page.goto('/auth');
-  await page.fill('#login-email', 'demo@apnadoc.com');
-  await page.fill('#login-password', '123456');
-  await page.click('[data-auth-form="login"] [data-submit]');
-  await page.waitForURL('**/dashboard');
+  const response = await page.context().request.post('/api/auth/login', {
+    data: { email: 'demo@apnadoc.com', password: '123456' },
+  });
+  if (!response.ok()) throw new Error(`Patient API login failed: ${response.status()}`);
+  await page.goto('/dashboard');
 }
 
 async function loginAdmin(page) {
-  await page.goto('/auth');
-  await page.click('[data-auth-tab="admin"]');
-  await page.fill('#admin-passcode', ADMIN_PASSCODE);
-  await page.click('[data-auth-form="admin"] [data-submit]');
-  await page.waitForURL('**/dashboard');
+  const response = await page.context().request.post('/api/auth/admin-login', {
+    data: { passcode: ADMIN_PASSCODE },
+  });
+  if (!response.ok()) throw new Error(`Admin API login failed: ${response.status()}`);
+  await page.goto('/dashboard');
 }
 
 async function cleanupTestPatient(email) {
