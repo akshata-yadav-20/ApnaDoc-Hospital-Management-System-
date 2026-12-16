@@ -78,6 +78,7 @@ app.use('/css', express.static(path.join(ROOT_DIR, 'public/css'), staticOptions)
 app.use('/js', express.static(path.join(ROOT_DIR, 'public/js'), staticOptions));
 app.use('/fonts', express.static(path.join(ROOT_DIR, 'public/fonts'), staticOptions));
 app.use('/icons', express.static(path.join(ROOT_DIR, 'public/icons'), staticOptions));
+app.use('/videos', express.static(path.join(ROOT_DIR, 'public/videos'), staticOptions));
 
 const connectionOptions = getConnectionOptions({ withDatabase: false });
 // express-mysql-session drops connection options it doesn't whitelist (e.g. ssl),

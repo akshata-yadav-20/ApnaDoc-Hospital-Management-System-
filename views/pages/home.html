@@ -1,5 +1,19 @@
 <div class="home">
   <section class="hero">
+    <video
+      class="hero__video"
+      src="/videos/hero.mp4"
+      poster="/videos/hero-poster.jpg"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+      tabindex="-1"
+    ></video>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
     <div class="hero__pattern" aria-hidden="true">
       <span class="hero__dot hero__dot--blue-lg"></span>
       <span class="hero__dot hero__dot--teal-md"></span>
@@ -56,8 +70,12 @@
           {{/if}}
         </div>
       </div>
+    </div>
+    <div class="hero__fade" aria-hidden="true"></div>
+  </section>
 
-      <div class="quick-access">
+  <section class="quick-access-section">
+    <div class="quick-access">
         <a href="{{#if user}}/appointments/book{{else}}/auth{{/if}}" class="quick-card quick-card--blue">
           <div class="quick-card__icon">
             <span data-icon="Calendar" data-size="6"></span>
@@ -89,7 +107,6 @@
           <h3 class="quick-card__title" data-i18n="emergency">Emergency Services</h3>
           <p class="quick-card__text">Find nearest emergency care</p>
         </a>
-      </div>
     </div>
   </section>
 
