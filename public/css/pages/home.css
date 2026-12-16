@@ -187,15 +187,6 @@
   transform: scale(1.05);
 }
 
-.hero__cta--outline {
-  border-width: 2px;
-}
-
-.hero__cta--outline:hover {
-  background-color: var(--color-gray-50);
-  color: var(--color-foreground);
-}
-
 .quick-access {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -702,17 +693,6 @@
   background-color: var(--color-gray-100);
   box-shadow: var(--shadow-xl);
   transform: scale(1.05);
-}
-
-.cta__button--outline {
-  border: 2px solid #fff;
-  background-color: #fff;
-  color: #fff;
-}
-
-.cta__button--outline:hover {
-  background-color: #fff;
-  color: var(--color-blue-600);
 }
 
 .cta__note {
