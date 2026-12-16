@@ -168,8 +168,8 @@ ApnaDoc-Hospital-Management-System/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Dm9582/ApnaDoc-Hospital-Management-System-.git
-cd ApnaDoc-Hospital-Management-System-
+git clone https://github.com/akshata-yadav-20/Apna-Doc.git
+cd Apna-Doc
 ```
 
 ### 2. Install dependencies
